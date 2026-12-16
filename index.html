@@ -3,30 +3,50 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
 <title>智慧型製造系統實驗室 Intelligent Systems Laboratory</title>
 <style>
-:root{--bg:#f6f7f9;--ink:#14284b;--acc:#0e8a8a;--steel:#5b6b85;--t:#1d2b45;--line:#d5dae3;--sans:"IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+:root{--bg:#f8f7f3;--ink:#142b34;--acc:#276d63;--steel:#4d625f;--t:#243a3c;--line:#d6ddd5;--sans:"IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--t);font:16.5px/1.8 var(--sans)}
 a{color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--line)}a:hover{text-decoration-color:var(--acc)}
 a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .skip{position:absolute;left:-999px;top:0;background:#fff;color:var(--ink);padding:8px 14px;z-index:20}.skip:focus{left:8px;top:8px}
-header{position:sticky;top:0;z-index:10;background:rgba(246,247,249,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 5vw 0}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.brand{text-decoration:none;color:var(--ink)}.brand b{display:block;font-weight:600;font-size:1.05rem;letter-spacing:.01em}.brand span{color:var(--steel);font-size:.88rem}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,calc((100vw - 1240px)/2))}
+.site-header{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:20px;min-height:76px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{text-decoration:none;color:var(--ink);line-height:1.35}.brand b{display:block;font-size:1rem;font-weight:700;letter-spacing:.055em}.brand span{display:block;color:var(--steel);font-size:.74rem;margin-top:4px}
 #mb{display:none;font:inherit;font-size:.9rem;padding:6px 14px;border:1px solid var(--line);background:#fff;color:var(--ink)}
-nav{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:6px}
-nav a{padding:9px 0;text-decoration:none;color:var(--steel);border-bottom:2px solid transparent;font-size:.92rem}
+nav{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:0 clamp(14px,2vw,27px)}
+nav a{padding:10px 0 8px;text-decoration:none;color:var(--steel);border-bottom:2px solid transparent;font-size:.88rem;line-height:1.25}nav a small{display:block;font-size:.69rem;font-weight:400;margin-top:5px}
 nav a:hover{color:var(--ink)}nav a[aria-current=page]{color:var(--ink);border-color:var(--acc);font-weight:600}
-main{max-width:1040px;margin:0 auto;padding:48px 5vw 90px}
-h1{font-weight:400;font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.15;letter-spacing:-.01em;color:var(--ink);margin:0 0 .35em}
+main{max-width:1160px;margin:0 auto;padding:clamp(42px,6vw,86px) 5vw 90px}main[data-page="home"]{max-width:none;padding:0 0 90px}.home-content{width:min(90%,1160px);margin-inline:auto}
+h1{font-weight:700;font-size:clamp(2.1rem,5vw,3.85rem);line-height:1.14;letter-spacing:.015em;color:var(--ink);margin:0 0 .45em}
 h1 small{display:block;font-size:.38em;font-weight:400;color:var(--steel);letter-spacing:.02em;margin-top:.6em}
-h2{font-weight:600;font-size:1.55rem;line-height:1.35;letter-spacing:.02em;color:var(--ink);margin:2.8em 0 .7em;padding-top:.8em;border-top:2px solid var(--ink)}
+h2{font-weight:700;font-size:clamp(1.4rem,2.6vw,2.15rem);line-height:1.35;letter-spacing:.02em;color:var(--ink);margin:2.3em 0 .78em;padding-top:.53em;border-top:1px solid var(--ink)}
 h2 small{font-weight:400;font-size:.62em;letter-spacing:.01em;color:var(--steel);margin-left:.8em}
 h3{font-weight:600;font-size:1.12rem;line-height:1.45;color:var(--ink);margin:1.4em 0 .3em}
 p{margin:.6em 0;max-width:42em}.sub,.meta{color:var(--steel)}.meta{font-size:.85rem}.lead{font-size:1.15rem;color:var(--t);max-width:34em}
 .yr{font-variant-numeric:tabular-nums;color:var(--acc);font-weight:600}
-/* hero */
-.hero{padding:6px 0 0}.cta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 40px}
-.btn{display:inline-block;padding:10px 22px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;border:1px solid var(--ink)}.btn.ghost{background:transparent;color:var(--ink)}.btn:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+/* Homepage */
+.hero{background:#142b34;color:#f8f7f3}
+.hero-inner{width:min(90%,1240px);margin:auto;display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);gap:clamp(28px,5vw,76px);align-items:center;padding-block:clamp(42px,6vw,88px)}
+.hero h1{font-size:clamp(2.65rem,5.25vw,5.15rem);color:#f8f7f3;margin:0;line-height:1.095;letter-spacing:.035em}
+.hero h1 span{display:block}.hero h1 small{font-size:clamp(.94rem,1.7vw,1.38rem);line-height:1.4;letter-spacing:.02em;margin-top:16px;color:#dce7e2}
+.hero-school{margin:0 0 20px;color:#b5dace;font-weight:600;font-size:.86rem;letter-spacing:.075em}
+.hero .fields{margin-top:24px}
+.hero .fields div{display:block;border-top:1px solid #647c7d;border-bottom:0;padding:12px 0 0}
+.hero .fields dt{color:#b5dace;font-size:.79rem;font-weight:700;letter-spacing:.1em;margin-bottom:4px}
+.hero .fields dd{display:flex;flex-wrap:wrap;gap:2px 12px;color:#eef4f1;font-size:.91rem}.hero .fields dd span{white-space:nowrap}.hero .fields dd span:not(:last-child)::after{content:"｜";color:#9bb5af;margin-left:8px}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:9px 18px;margin:24px 0 0}
+.btn{display:inline-block;padding:8px 14px;background:#b5dace;color:#142b34;text-decoration:none;font-weight:700;font-size:.86rem;border:1px solid #b5dace}
+.btn.ghost{padding-inline:0;background:transparent;color:#f8f7f3;border-color:transparent;border-bottom-color:#91aaa4}
+.btn:hover{background:#e1f3e9;border-color:#e1f3e9;color:#142b34}.btn.ghost:hover{background:transparent;color:#b5dace;border-color:transparent;border-bottom-color:#b5dace}
+.hero a:focus-visible{outline-color:#b5dace}
+.hero-photo{margin:0;min-width:0}
+.hero-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 43%;background:#314a4e}
+.hero-photo figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:9px;color:#d0e0da;font-size:.79rem}
+.hero-photo a{color:inherit}
+.project-overview{gap:0 clamp(28px,5vw,72px)}
+.home-content .grp>p:last-child a,.news-facebook p a,.pf.sm a{color:var(--acc);font-weight:600;text-decoration-color:currentColor}
+@media(max-width:870px){.site-header{grid-template-columns:1fr;gap:0;padding-top:12px;min-height:0}nav{justify-content:flex-start;margin-top:6px}.hero-inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}.hero h1{font-size:clamp(2.1rem,5vw,4rem)}}
+@media(max-width:760px){.site-header{padding-block:10px}.hero-inner{grid-template-columns:minmax(0,1fr);gap:26px;padding-block:34px 27px}.hero h1{font-size:clamp(2.35rem,8vw,4rem)}.hero-photo img{aspect-ratio:3/2}.hero-school{font-size:.79rem;margin-bottom:15px}.hero .fields{margin-top:18px}}
 /* professor photo */
 .pf{display:grid;grid-template-columns:200px 1fr;gap:8px 32px;align-items:end;margin-bottom:8px}.pf img{width:200px;height:200px;object-fit:cover;display:block}.pf.sm{grid-template-columns:120px 1fr;align-items:start}.pf.sm img{width:120px;height:120px}.pf.sm p{margin-top:0}
 @media(max-width:600px){.pf{grid-template-columns:1fr}.pf.sm{grid-template-columns:96px 1fr}.pf.sm img{width:96px;height:96px}}
@@ -42,19 +62,19 @@ dl.kv{margin:0}dl.kv div{display:grid;grid-template-columns:9rem 1fr;gap:4px 20p
 .tl{border-left:2px solid var(--acc);margin-left:4px;padding-left:22px}.tl h3{margin-top:1.6em}.tl ul{padding-left:1.1em}.tl li{margin:.4em 0}
 /* tools & lists */
 .tools{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;font-size:.9rem}
-.tools input,.tools select{padding:9px 12px;border:1px solid var(--line);background:#fff;color:var(--t);font:inherit}.tools input{flex:1 1 220px}
+.tools input,.tools select{min-width:0;max-width:100%;padding:9px 12px;border:1px solid #aebdb5;background:#fff;color:var(--t);font:inherit;border-radius:0}.tools input{flex:1 1 220px}
 ol.list{padding:0;list-style:none;margin:0}ol.list li{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:4.2rem 1fr;gap:0 18px}
 .empty{padding:16px;border:1px dashed var(--line);color:var(--steel);font-size:.9rem}
 /* team + photos */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:22px 18px;padding:0;list-style:none}
-.grid img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:saturate(.9)}.grid li b{display:block;margin-top:8px;font-weight:500;color:var(--ink)}
-.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-.ph button,.grid button{display:block;width:100%;padding:0;border:0;background:#e6e9ef;cursor:zoom-in}.ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(132px,100%),1fr));gap:22px 18px;padding:0;list-style:none}
+.grid img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;filter:saturate(.9)}.grid li b{display:block;margin-top:8px;font-weight:500;color:var(--ink)}
+.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:14px}
+.ph button,.grid button{display:block;width:100%;padding:0;border:0;background:#e6e9ef;cursor:zoom-in}.ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.ph button:hover img,.grid button:hover img{filter:brightness(.93)}
 dialog{border:0;padding:0;background:none;max-width:94vw}dialog::backdrop{background:rgba(20,40,75,.82)}dialog img{max-width:94vw;max-height:88vh;display:block}dialog button{margin-top:8px;padding:8px 14px;font:inherit;cursor:pointer}
 /* footer */
-footer{background:var(--ink);color:#fff;padding:56px 5vw 64px;font:16.5px/1.9 var(--sans)}
-.ft{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:48px}
-.ft hr{width:56px;border:0;border-top:2px solid var(--acc);margin:0 0 18px;opacity:1}
+footer{background:var(--ink);color:#fff;padding:clamp(40px,6vw,74px) 5vw;font:16px/1.8 var(--sans)}
+.ft{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.ft hr{width:56px;border:0;border-top:2px solid #b5dace;margin:0 0 18px;opacity:1}
 .ft h2{border:0;padding:0;margin:0 0 34px;color:#fff;font-weight:400;font-size:1.8rem;line-height:1.2}
 .ft p{margin:0 0 1.2em;color:#fff;max-width:none}.ft a{color:#fff}
 .soc{display:flex;gap:22px;align-items:center;margin-top:28px}.soc img{height:44px;width:auto;display:block}.soc svg{display:block}
@@ -64,23 +84,23 @@ footer{background:var(--ink);color:#fff;padding:56px 5vw 64px;font:16.5px/1.9 va
 .ft button{justify-self:end;width:200px;margin-top:10px;background:#fff;color:var(--ink);border:0;padding:11px;font:inherit;font-weight:500;cursor:pointer}
 .ft button:hover{background:var(--acc);color:#fff}.ft .st{min-height:1.5em;font-size:.9rem;justify-self:end;margin:0;color:rgba(255,255,255,.85)}
 footer :focus-visible{outline:2px solid #fff;outline-offset:3px}
-@media(max-width:760px){#mb{display:block}nav{display:none;flex-direction:column;gap:0;padding-bottom:10px}nav.open{display:flex}nav a{padding:11px 0;border-bottom:1px solid var(--line)}
+@media(max-width:760px){#mb{display:block}nav{display:none;position:absolute;inset:100% 0 auto;background:var(--bg);max-height:65dvh;overflow:auto;padding:0 5vw 14px;margin:0;border-bottom:1px solid var(--line)}nav.open{display:block}nav a{display:flex;gap:10px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line)}nav a small{margin:0}
 .ft{grid-template-columns:1fr;gap:36px}.ft button{width:100%}.gx,.gr{grid-template-columns:1fr}.gx>span{display:none}.gr>b{padding-bottom:2px}
 .rows li,dl.kv div,.exp li{grid-template-columns:1fr}ol.list li{grid-template-columns:3.4rem 1fr}}
 @media(max-width:600px){body{font-size:16px}h2{font-size:1.35rem}h3{font-size:1.05rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* Facebook timeline */
-.news-layout{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:24px 40px;align-items:start}
+.news-layout{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:28px clamp(32px,6vw,88px);align-items:start}.news-layout #news-archive{padding-bottom:3px}
 .news-layout h3{margin:0 0 10px}
 .news-layout .rows h3{margin-bottom:.35em}
 .news-facebook{min-width:0}
 .news-facebook iframe{display:block;width:100%;max-width:500px;height:540px;border:0}
 .news-facebook p{margin:.5em 0 0}
-@media(max-width:760px){.news-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:940px){.news-layout{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <a class="skip" href="#app">跳到主要內容</a>
-<header><div class="top"><a class="brand" href="#home"><b>Intelligent Systems Laboratory</b><span>智慧型製造系統實驗室</span></a><button id="mb" type="button" aria-expanded="false" aria-controls="nav">選單</button></div>
-<nav id="nav" aria-label="主選單"></nav></header>
+<header><div class="site-header"><div class="top"><a class="brand" href="#home"><b>智慧型製造系統實驗室</b><span>Intelligent Systems Laboratory</span></a><button id="mb" type="button" aria-expanded="false" aria-controls="nav">選單</button></div>
+<nav id="nav" aria-label="主選單"></nav></div></header>
 <main id="app"></main>
 <footer id="foot"></footer>
 <dialog id="lb"><img id="lbi" alt=""><br><button onclick="lb.close()">關閉</button></dialog>
@@ -291,10 +311,21 @@ if(!f.n.value.trim()||!/\S+@\S+\.\S+/.test(f.e.value)||!f.m.value.trim()){st.tex
 location.href='mailto:cycheng@ntut.edu.tw?subject='+encodeURIComponent(f.s.value||'來自實驗室網站')+'&body='+encodeURIComponent(f.m.value+'\n\n'+f.n.value+' <'+f.e.value+'>');
 st.textContent='已開啟您的郵件程式，請在其中按寄出。'});
 let PI=0,CG='';const V={
-home:()=>`<section class="hero"><h1>智慧型製造系統實驗室<small>Intelligent Systems Laboratory，國立臺北科技大學工業工程與管理系</small></h1>
-<dl class="kv fields"><div><dt>研究領域</dt><dd>先進規劃與排程｜大數據分析與應用｜產業營運模式分析｜精實管理｜生成式AI</dd></div></dl>
-<p class="cta"><a class="btn" href="#coop">查看產學計畫</a><a class="btn ghost" href="#pubs">瀏覽研究著作</a><a class="btn ghost" href="#team">認識團隊成員</a></p></section>
-${['產學','國科會'].map(g=>{const L=PR.filter(p=>p.g==g).sort((x,y)=>y.period.localeCompare(x.period));return`<section class="grp"><h2>${g=='產學'?'產學計畫':'國科會計畫'}<small>共 ${L.length} 項</small></h2><p class="meta">${g=='產學'?'企業、政府與其他單位委託':'國科會（科技部）專題研究與產學合作'}，最近的計畫：</p><ul class="rows tight">${L.slice(0,5).map(p=>`<li><span class="yr">${p.year}</span><div>${e(p.title)}<br><span class="meta">${fmt(p)}</span></div></li>`).join('')}</ul><p><a href="#coop" data-g="${g}">查看全部${L.length}項${g=='產學'?'產學計畫':'國科會計畫'}</a></p></section>`}).join('').replace(/^/,'<div class="two">')+'</div>'}
+home:()=>`<section class="hero" aria-labelledby="home-title">
+  <div class="hero-inner">
+    <div>
+      <p class="hero-school">國立臺北科技大學 · 工業工程與管理系</p>
+      <h1 id="home-title"><span>智慧型製造</span> <span>系統實驗室</span><small>Intelligent Systems Laboratory</small></h1>
+      <dl class="kv fields"><div><dt>研究領域</dt><dd><span>先進規劃與排程</span><span>大數據分析與應用</span><span>產業營運模式分析</span><span>精實管理</span><span>生成式 AI</span></dd></div></dl>
+      <p class="cta"><a class="btn" href="#coop">查看產學計畫</a><a class="btn ghost" href="#pubs">瀏覽研究著作</a><a class="btn ghost" href="#team">認識團隊成員</a></p>
+    </div>
+    <figure class="hero-photo">
+      <img src="${src(LIFE[5])}" alt="智慧型製造系統實驗室師生合照" fetchpriority="high">
+      <figcaption><span>實驗室師生合影</span><a href="#life">瀏覽實驗室生活</a></figcaption>
+    </figure>
+  </div>
+</section>
+<div class="home-content">
 <h2>最新消息</h2>
 <div class="news-layout">
   <section class="news-facebook" aria-labelledby="facebook-news">
@@ -306,7 +337,8 @@ ${['產學','國科會'].map(g=>{const L=PR.filter(p=>p.g==g).sort((x,y)=>y.peri
     <h3 id="news-archive">歷年活動與榮譽</h3>
     <ul class="rows"><li><span class="k">2020/08/07</span><div><h3 style="margin-top:0">老師生日聚餐</h3><p>邀請實驗室夥伴以及畢業學長姐們，一同回來團聚用餐，祝賀老師生日快樂，身體健康~</p><div class="ph" style="margin-top:12px">${img('1a1707_6f6c3fd28b52443f8212e5eddc5a44f8~mv2.jpg','2020/08/07 鄭家聚餐')}${img('1a1707_5aaf5b97d491442cb4ae4ea27a62ef95~mv2.jpg','2020/08/07 鄭家聚餐')}</div></div></li>
 <li><span class="k">2019</span><div><h3 style="margin-top:0">SOLOMON AI Vision Camp 第二名</h3><p>鄭老師研究團隊參與 2019 SOLOMON AI Vision Camp 競賽，得到第二名佳績，成績斐然，在此恭喜各位~</p></div></li></ul></section></div>
-<h2>指導教授</h2><div class="pf sm"><img src="${PROFIMG}" width="260" height="260" alt="鄭辰仰 教授" loading="lazy"><div><p><b>鄭辰仰 教授</b>，美國賓州州立大學工業工程博士。研究專長：先進規劃與排程｜產業營運模式分析｜精實管理｜生成式AI。<a href="#prof">閱讀完整簡介</a></p></div></div>`,
+${['產學','國科會'].map(g=>{const L=PR.filter(p=>p.g==g).sort((x,y)=>y.period.localeCompare(x.period));return`<section class="grp"><h2>${g=='產學'?'產學計畫':'國科會計畫'}<small>共 ${L.length} 項</small></h2><p class="meta">${g=='產學'?'企業、政府與其他單位委託':'國科會（科技部）專題研究與產學合作'}，最近的計畫：</p><ul class="rows tight">${L.slice(0,5).map(p=>`<li><span class="yr">${p.year}</span><div>${e(p.title)}<br><span class="meta">${fmt(p)}</span></div></li>`).join('')}</ul><p><a href="#coop" data-g="${g}">查看全部${L.length}項${g=='產學'?'產學計畫':'國科會計畫'}</a></p></section>`}).join('').replace(/^/,'<div class="two project-overview">')+'</div>'}
+<h2>指導教授</h2><div class="pf sm"><img src="${PROFIMG}" width="260" height="260" alt="鄭辰仰 教授" loading="lazy"><div><p><b>鄭辰仰 教授</b>，美國賓州州立大學工業工程博士。研究專長：先進規劃與排程｜產業營運模式分析｜精實管理｜生成式AI。<a href="#prof">閱讀完整簡介</a></p></div></div></div>`,
 prof:()=>`${PROF}<h2>榮譽事蹟</h2><div class="tl">${HON.map(([y,a])=>`<h3>${y}/</h3><ul>${a.map(x=>`<li>${e(x)}</li>`).join('')}</ul>`).join('')}</div>`,
 coop:()=>`<h1>產學計畫<small>Industry–University Cooperative Projects</small></h1>
 <div class="tools"><input id="q" type="search" placeholder="關鍵字搜尋" aria-label="關鍵字搜尋"><select id="fg" aria-label="計畫分類"><option value="">全部計畫</option><option value="產學">產學計畫</option><option value="國科會">國科會計畫</option><option value="教育部與校內">教育部與校內</option></select><select id="ft"><option value="">全部類型</option>${[...new Set(PR.map(p=>p.type))].map(t=>`<option>${t}</option>`).join('')}</select><select id="fy"><option value="">全部年度</option>${[...new Set(PR.map(p=>p.year))].map(t=>`<option>${t}</option>`).join('')}</select><select id="so"><option value="d">起始日 新→舊</option><option value="a">起始日 舊→新</option><option value="n">列表順序</option></select></div>
@@ -338,8 +370,12 @@ function autoSpace(){const re1=/([\u4e00-\u9fff])([A-Za-z0-9])/g,re2=/([A-Za-z0-
 [document.querySelector('header'),app,foot].forEach(r=>{const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);const L=[];while(w.nextNode())L.push(w.currentNode);
 L.forEach(n=>{if(n.parentElement.closest('#pb,script,style'))return;const t=n.nodeValue.replace(re1,'$1 $2').replace(re2,'$1 $2');if(t!==n.nodeValue)n.nodeValue=t})})}
 function route(){const k=(location.hash||'#home').slice(1);const p=V[k]?k:'home';
-nav.classList.remove('open');mb.setAttribute('aria-expanded','false');nav.innerHTML=PAGES.map(([id,l])=>`<a href="#${id}" ${id==p?'aria-current="page"':''}>${l}</a>`).join('');
+nav.classList.remove('open');mb.setAttribute('aria-expanded','false');nav.innerHTML=PAGES.map(([id,label])=>{
+  const split=label.lastIndexOf(' ');
+  return `<a href="#${id}" ${id===p?'aria-current="page"':''}>${label.slice(split+1)}<small>${label.slice(0,split)}</small></a>`;
+}).join('');
 facebookResize?.disconnect();
+app.dataset.page=p;
 app.innerHTML=V[p]();foot.innerHTML=FOOT;autoSpace();
 if(p==='home')mountFacebookTimeline();
 if(p=='coop'){fg.value=CG;CG='';['q','fg','ft','fy','so'].forEach(i=>document.getElementById(i).addEventListener('input',renderCoop));renderCoop()}
