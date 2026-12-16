@@ -98,6 +98,32 @@ footer :focus-visible{outline:2px solid #fff;outline-offset:3px}
 .news-facebook iframe{display:block;width:100%;max-width:500px;height:540px;border:0}
 .news-facebook p{margin:.5em 0 0}
 @media(max-width:940px){.news-layout{grid-template-columns:minmax(0,1fr)}}
+/* Research overview */
+.vision-hero{background:#0c2631}
+.vision-hero .hero-inner{align-items:start}
+.vision-hero .hero-school{color:#b6d7d8;font-size:.8rem;margin-bottom:9px}
+.hero-identity{color:#b9e2df;font-weight:600;font-size:.96rem;margin:0 0 clamp(18px,3vw,36px)}
+.vision-hero h1{font-size:clamp(2.65rem,4.55vw,5rem);line-height:1.15;letter-spacing:.015em}
+.vision-hero h1 span:last-child{color:#a9e5d9}
+.hero-summary{color:#e0eceb;font-size:clamp(.98rem,1.35vw,1.11rem);margin:20px 0 0;max-width:31em;line-height:1.8}
+.vision-hero .cta{margin-top:26px}
+.vision-hero .hero-photo img{border:1px solid #3b6069}
+.vision-hero .hero-photo{padding-top:4px}
+.research-directions{padding-top:clamp(34px,6vw,78px)}
+.research-directions h2,.collab-flow h2{border:0;padding:0;margin:0 0 .5em}
+.section-intro{color:var(--steel);font-size:1rem;margin:0 0 26px}
+.direction-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
+.direction-grid article{min-width:0;border-top:2px solid #408278;padding-top:16px;display:flex;flex-direction:column}
+.direction-grid h3{font-size:clamp(1.22rem,2vw,1.53rem);margin:0 0 .45em;line-height:1.25}
+.direction-grid p{margin:0 0 13px}
+.direction-grid .methods{font-size:.82rem;font-weight:700;color:#27665c;line-height:1.5;letter-spacing:.025em}
+.direction-grid .example{margin:auto 0 0;border-top:1px solid var(--line);padding-top:10px;color:var(--steel);font-size:.86rem;line-height:1.6}
+.collab-flow{margin-top:clamp(34px,6vw,70px);background:#e9f0ec;border-block:1px solid #c9ded5;padding:clamp(22px,4vw,48px)}
+.collab-flow ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 30px;padding:0;margin:22px 0}
+.collab-flow li{border-top:1px solid #91afa4;padding-top:12px;line-height:1.65}
+.collab-flow li strong{display:block;color:var(--ink);margin-bottom:4px}
+.collab-flow a{color:var(--acc);font-weight:700;text-decoration-color:currentColor}
+@media(max-width:760px){.vision-hero h1{font-size:clamp(2rem,7.6vw,3.5rem)}.hero-identity{margin-bottom:17px}.hero-summary{margin-top:14px}.direction-grid,.collab-flow ol{grid-template-columns:minmax(0,1fr);gap:22px}.direction-grid .example{margin:0}.collab-flow ol{gap:12px}}
 </style></head><body>
 <a class="skip" href="#app">跳到主要內容</a>
 <header><div class="site-header"><div class="top"><a class="brand" href="#home"><b>智慧型製造系統實驗室</b><span>Intelligent Systems Laboratory</span></a><button id="mb" type="button" aria-expanded="false" aria-controls="nav" aria-label="選單">
@@ -348,13 +374,14 @@ const FOOT=`<div class="ft" id="contact"><div><hr><h2>CONTACT</h2><p>106 臺北�
 <a href="https://iem.ntut.edu.tw/index.php" aria-label="IEM NTUT"><img data-f="c3cbc1_4ba2ae3c6a0043028811a13bbb43e2d2~mv2.png" referrerpolicy="no-referrer" src="${src('c3cbc1_4ba2ae3c6a0043028811a13bbb43e2d2~mv2.png')}" alt="IEM NTUT"></a></div></div>
 </div>`;
 let PI=0,CG='';const V={
-home:()=>`<section class="hero" aria-labelledby="home-title">
+home:()=>`<section class="hero vision-hero" aria-labelledby="home-title">
   <div class="hero-inner">
     <div>
       <p class="hero-school">國立臺北科技大學 · 工業工程與管理系</p>
-      <h1 id="home-title"><span>智慧型製造</span> <span>系統實驗室</span><small>Intelligent Systems Laboratory</small></h1>
-      <dl class="kv fields"><div><dt>研究領域</dt><dd><span>先進規劃與排程</span><span>大數據分析與應用</span><span>產業營運模式分析</span><span>精實管理</span><span>生成式 AI</span></dd></div></dl>
-      <p class="cta"><a class="btn" href="#coop">查看產學計畫</a><a class="btn ghost" href="#pubs">瀏覽研究著作</a><a class="btn ghost" href="#team">認識團隊成員</a></p>
+      <p class="hero-identity">智慧型製造系統實驗室 · Intelligent Systems Laboratory</p>
+      <h1 id="home-title"><span>從產業現場出發，</span><span>做出可用的系統</span></h1>
+      <p class="hero-summary">我們從工廠現場與日常服務找問題，用工業工程和生成式 AI 做出原型，再透過模擬或實驗，驗證方法是否真的有幫助。</p>
+      <p class="cta"><a class="btn" href="#coop">看產學合作案例</a><a class="btn ghost" href="#join">了解如何加入</a></p>
     </div>
     <figure class="hero-photo">
       <img src="isl-team-hero.webp" width="960" height="720" alt="智慧型製造系統實驗室師生合照" fetchpriority="high">
@@ -363,6 +390,39 @@ home:()=>`<section class="hero" aria-labelledby="home-title">
   </div>
 </section>
 <div class="home-content">
+<section class="research-directions" aria-labelledby="research-directions">
+  <h2 id="research-directions">我們在做什麼</h2>
+  <p class="section-intro">從日常服務到工廠現場，從使用者或作業人員遇到的問題出發。</p>
+  <div class="direction-grid">
+    <article>
+      <p class="methods">推薦系統 · 偏好建模 · 資料分析</p>
+      <h3>讓日常服務更懂使用者</h3>
+      <p>從使用者行為和偏好出發，設計商品或服務推薦，再比較哪些結果真的符合需求。</p>
+      <p class="example">應用情境：從零售資料辨識客群與需求。</p>
+    </article>
+    <article>
+      <p class="methods">數位雙生 · 製程模擬 · 生產排程</p>
+      <h3>先模擬，再改善工廠</h3>
+      <p>把設備與產線搬進虛擬環境，先找出設備瓶頸，再比較不同排程對交期或產出的影響。</p>
+      <p class="example">研究案例：數位雙生用於機械手臂辨識、夾取與組裝。</p>
+    </article>
+    <article>
+      <p class="methods">大型語言模型 · RAG · 多模態應用</p>
+      <h3>讓生成式 AI 進入工作流程</h3>
+      <p>把文字、影像和設備資料整合成問答、視覺化介面或操作輔助，讓現場人員更容易理解資訊、採取下一步行動。</p>
+      <p class="example">研究案例：充電樁維運客服與工單派工整合。</p>
+    </article>
+  </div>
+</section>
+<section class="collab-flow" aria-labelledby="collab-flow">
+  <h2 id="collab-flow">跟產業合作，學生可以做什麼？</h2>
+  <ol>
+    <li><strong>理解現場</strong>梳理工作流程、蒐集資料，找出需要改善的環節。</li>
+    <li><strong>做出原型</strong>建立模擬、排程演算法或 AI 工具，讓方法可以被測試。</li>
+    <li><strong>驗證成效</strong>用交期、操作時間或回答品質等指標，比較改善前後的差異。</li>
+  </ol>
+  <a href="#pubs">瀏覽研究著作</a>
+</section>
 <h2>最新消息</h2>
 <div class="news-layout">
   <section class="news-facebook" aria-labelledby="facebook-news">
@@ -389,7 +449,7 @@ const ys=T.map(g=>g.y);
 return `<h1>團隊成員<small>${Math.max(...ys)} 級至 ${Math.min(...ys)} 級，共 ${c} 位成員與校友</small></h1>${T.map(g=>`<h2>${g.y} 級<small>${st(g.y)}</small></h2><p class="meta">${g.sc.replace(/^\d+級 /,'')}</p><ul class="grid">${g.n.map((x,i)=>`<li>${img(PH[g.o+i],x)}<b>${x}</b></li>`).join('')}</ul>`).join('')}`},
 life:()=>`<h1>實驗室生活<small>Our Life</small></h1><div class="ph">${LIFE.map(f=>img(f,'Our Life 照片')).join('')}</div>`,
 contact:()=>'',
-join:()=>`<h1>加入我們<small>Join the lab</small></h1><p class="lead">有興趣報考或想了解研究題目的同學，歡迎先來信聯絡。</p>
+join:()=>`<h1>加入我們<small>Join the lab</small></h1><p class="lead">想用資料解決服務或工廠問題，或把生成式 AI 做成可測試的工具？歡迎來信分享你想研究的情境和想動手做的事。</p>
 <dl class="kv"><div><dt>聯絡信箱</dt><dd><a href="mailto:cycheng@ntut.edu.tw?subject=${encodeURIComponent('想了解加入智慧型製造系統實驗室')}">cycheng@ntut.edu.tw</a></dd></div><div><dt>實驗室位置</dt><dd>106 臺北市大安區忠孝東路三段1號<br>宏裕科技研究大樓 543室</dd></div><div><dt>電話</dt><dd>(02) 2771-2171 #2341</dd></div><div><dt>所屬系所</dt><dd><a href="https://iem.ntut.edu.tw/index.php">國立臺北科技大學 工業工程與管理系</a></dd></div><div><dt>研究領域</dt><dd>先進規劃與排程｜大數據分析與應用｜產業營運模式分析｜精實管理｜生成式AI</dd></div></dl>
 <h2>來信時可以附上</h2><ul class="rows"><li><span class="k">自我介紹</span><div>就讀學校與科系、年級。</div></li><li><span class="k">學習背景</span><div>修過的相關課程或做過的專題，成績單若方便也可附上。</div></li><li><span class="k">研究興趣</span><div>對哪個研究領域或哪一筆計畫有興趣，想了解什麼。</div></li></ul>
 <h2>來信前可以先看</h2><ul class="rows"><li><span class="k"><a href="#coop">產學計畫</a></span><div>實驗室做過的計畫與合作單位。</div></li><li><span class="k"><a href="#pubs">研究著作</a></span><div>發表過的論文。</div></li><li><span class="k"><a href="#team">團隊成員</a></span><div>目前與畢業的學長姐。</div></li></ul>`};
