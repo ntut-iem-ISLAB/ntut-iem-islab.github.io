@@ -112,33 +112,69 @@ footer :focus-visible{outline:2px solid #fff;outline-offset:3px}
 .research-directions{padding-top:clamp(34px,6vw,78px)}
 .research-directions h2,.collab-flow h2{border:0;padding:0;margin:0 0 .5em}
 .section-intro{color:var(--steel);font-size:1rem;margin:0 0 26px}
-.direction-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
-.research-tile{min-width:0;display:flex;flex-direction:column;gap:8px;padding:clamp(16px,2.1vw,26px);background:#fdfcf9;border:1px solid #d4ddd7;border-top:2px solid #7aa49b;text-decoration:none;color:var(--t)}
-.research-tile h3{font-size:clamp(1.17rem,1.85vw,1.48rem);margin:0;line-height:1.34}
-.research-tile p{margin:0 0 4px}
-.research-tile .methods{font-size:.79rem;font-weight:700;color:#27665c;line-height:1.5}
-.research-tile .example{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:auto 0 0;border-top:1px solid var(--line);padding-top:10px;color:#27665c;font-weight:600;font-size:.84rem;line-height:1.5}
-.research-tile .example span{flex:none}
-.research-tile:focus-visible{outline:2px solid var(--acc);outline-offset:3px;background:#eef5f0;border-color:var(--acc)}
-@media (hover:hover){.research-tile:hover{background:#eef5f0;border-color:#629388}}
+.research-directions{scroll-margin-top:112px}
+.story-layout{display:grid;gap:clamp(30px,6vw,90px);align-items:start}
+.story-stage{display:none}
+.story-chapter{padding:26px 0;border-top:1px solid #bacfc7;scroll-margin-top:115px}
+.story-chapter h3{margin:0;color:var(--ink);font-size:clamp(1.45rem,2.8vw,2.32rem);line-height:1.25}
+.story-chapter h3:focus{outline-offset:5px}
+.story-chapter .chapter-domain{font-weight:700;font-size:.81rem;color:#276d63;margin:0 0 9px;letter-spacing:.035em}
+.story-chapter .story-question{color:var(--ink);font-weight:700;font-size:1.03rem;margin:13px 0 3px}
+.story-chapter .story-body{margin:0 0 15px}
+.case-link{display:inline-flex;align-items:baseline;gap:8px;color:#276d63;text-decoration-color:currentColor;font-size:.9rem;font-weight:700;line-height:1.45}
+.case-link span[aria-hidden]{flex:none}
+.story-diagram{background:#102d36;color:#ecf5f3;padding:clamp(16px,3vw,34px)}
+.story-diagram .diagram-label{margin:0 0 12px;font-size:.76rem;font-weight:700;letter-spacing:.075em;color:#b5e4db}
+.diagram-cells{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.diagram-node{min-width:0;display:grid;gap:2px;background:#1c3e48;border:1px solid #426e71;padding:8px 10px;line-height:1.4;overflow-wrap:anywhere}
+.diagram-node small{font-size:.72rem;color:#bde0db}
+.diagram-node strong{font-size:clamp(.82rem,1.4vw,.98rem);color:#f2fbf8;font-weight:650}
+.diagram-output{background:#b8e3d8;color:#142b34;border-color:#b8e3d8;grid-column:1/-1}
+.diagram-output small,.diagram-output strong{color:#153c42}
+.diagram-merge{text-align:center;grid-column:1/-1;color:#b5e4db;font-weight:700;line-height:1}
+.diagram-flow .diagram-cells{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:5px}
+.diagram-flow .diagram-node{height:100%;align-content:start}
+.diagram-flow .diagram-output,.diagram-flow .diagram-merge{grid-column:auto}
+.diagram-flow .diagram-merge{align-self:center}
+.diagram-exchange .diagram-cells{grid-template-columns:1fr 1fr 1fr;gap:5px}
+.diagram-exchange .diagram-node:first-child{grid-column:1/3}
+.diagram-exchange .diagram-node:nth-child(2){grid-column:1/-1;background:transparent;border:0;border-left:1px solid #658f8f;margin-left:10px;padding-block:3px}
+.diagram-exchange .diagram-output{grid-column:2/-1}
+@media(max-width:390px){.diagram-flow .diagram-cells{grid-template-columns:minmax(0,1fr)}.diagram-flow .diagram-node{height:auto}.diagram-flow .diagram-merge{rotate:90deg}}
+
+.story-inline{margin-top:15px}
+.story-panel[hidden]{display:none!important}
+@media(min-width:900px) and (min-height:560px){
+  .story-layout{grid-template-columns:minmax(0,.95fr) minmax(0,1fr)}
+  .story-stage{display:block;position:sticky;top:clamp(100px,17vh,162px);min-width:0;background:#102d36;color:#ecf5f3;padding:24px 0 0}
+  .story-inline{display:none}
+  .story-stage .story-diagram{padding-top:0;min-height:242px}
+  .story-chapter{min-height:clamp(275px,39vh,380px);padding:32px 0;display:flex;flex-direction:column;align-items:flex-start}
+  .story-chapter.is-current{border-top-color:#276d63}
+  .story-nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:#385d61;border-top:1px solid #385d61}
+  .story-nav button{padding:10px 6px;background:#13343d;border:0;color:#dfefeb;font:inherit;font-weight:600;font-size:.79rem;text-align:center;cursor:pointer}
+  .story-nav button:hover{background:#234953}
+  .story-nav button[aria-current="step"]{background:#b8e3d8;color:#16343a}
+  .story-nav button:focus-visible{position:relative;z-index:1;outline:2px solid #b8e3d8;outline-offset:-3px}
+  .story-nav button[aria-current="step"]:focus-visible{outline-color:#16343a}
+}
 @media (prefers-reduced-motion:no-preference){
   .vision-hero .hero-photo{animation:photo-enter .55s ease-out both}
-  .research-tile{transition:transform .18s ease,background-color .18s ease,border-color .18s ease}
-  .research-tile .example span{transition:transform .18s ease}
-  @media (hover:hover){.research-tile:hover{transform:translateY(-3px)}}
-  .research-tile:focus-visible .example span,.research-tile:hover .example span{transform:translateX(3px)}
-  .research-tile.is-entering{animation:tile-enter .38s ease-out both}
-  .research-tile:nth-child(2).is-entering{animation-delay:45ms}
-  .research-tile:nth-child(3).is-entering{animation-delay:90ms}
+  .story-panel:not([hidden]){animation:story-enter .32s ease-out both}
+  .case-link span[aria-hidden]{transition:translate .18s ease}
+  .case-link:hover span[aria-hidden],.case-link:focus-visible span[aria-hidden]{translate:4px 0}
   @keyframes photo-enter{from{opacity:.72;transform:translateY(7px)}to{opacity:1;transform:none}}
-  @keyframes tile-enter{from{opacity:.72;translate:0 8px}to{opacity:1;translate:none}}
+  @keyframes story-enter{from{opacity:.55;translate:0 7px}to{opacity:1;translate:none}}
+  @supports (animation-timeline:view()){
+    .story-inline{animation:story-enter linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+  }
 }
 .collab-flow{margin-top:clamp(34px,6vw,70px);background:#e9f0ec;border-block:1px solid #c9ded5;padding:clamp(22px,4vw,48px)}
 .collab-flow ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 30px;padding:0;margin:22px 0}
 .collab-flow li{border-top:1px solid #91afa4;padding-top:12px;line-height:1.65}
 .collab-flow li strong{display:block;color:var(--ink);margin-bottom:4px}
 .collab-flow a{color:var(--acc);font-weight:700;text-decoration-color:currentColor}
-@media(max-width:760px){.vision-hero h1{font-size:clamp(2rem,7.6vw,3.5rem)}.hero-identity{margin-bottom:17px}.hero-summary{margin-top:14px}.direction-grid,.collab-flow ol{grid-template-columns:minmax(0,1fr);gap:22px}.research-tile .example{margin:0}.collab-flow ol{gap:12px}}
+@media(max-width:760px){.vision-hero h1{font-size:clamp(2rem,7.6vw,3.5rem)}.hero-identity{margin-bottom:17px}.hero-summary{margin-top:14px}.collab-flow ol{grid-template-columns:minmax(0,1fr);gap:12px}}
 
 
 .project-timeline{--axis:18px;margin-top:22px}
@@ -428,7 +464,7 @@ home:()=>`<section class="hero vision-hero" aria-labelledby="home-title">
       <p class="hero-identity">智慧型製造系統實驗室 · Intelligent Systems Laboratory</p>
       <h1 id="home-title"><span>從產業現場出發，</span><span>做出可用的系統</span></h1>
       <p class="hero-summary">我們從工廠現場與日常服務找問題，用工業工程和生成式 AI 做出原型，再透過模擬或實驗，驗證方法是否真的有幫助。</p>
-      <p class="cta"><a class="btn" href="#coop">看產學合作案例</a><a class="btn ghost" href="#join">了解如何加入</a></p>
+      <p class="cta"><a class="btn" href="#home?section=story">探索研究故事</a><a class="btn ghost" href="#coop">看產學合作案例</a><a class="btn ghost" href="#join">了解如何加入</a></p>
     </div>
     <figure class="hero-photo">
       <img src="isl-team-hero.webp" width="960" height="720" alt="智慧型製造系統實驗室師生合照" fetchpriority="high">
@@ -437,30 +473,7 @@ home:()=>`<section class="hero vision-hero" aria-labelledby="home-title">
   </div>
 </section>
 <div class="home-content">
-<section class="research-directions" aria-labelledby="research-directions">
-  <h2 id="research-directions">我們在做什麼</h2>
-  <p class="section-intro">從日常服務到工廠現場，從使用者或作業人員遇到的問題出發。</p>
-  <div class="direction-grid">
-    <a class="research-tile" href="#coop?q=${encodeURIComponent('3C零售')}">
-      <p class="methods">推薦系統 · 偏好建模 · 資料分析</p>
-      <h3>讓日常服務更懂使用者</h3>
-      <p>從使用者行為和偏好出發，設計商品或服務推薦，再比較哪些結果真的符合需求。</p>
-      <p class="example">看案例：從零售資料辨識客群與需求<span aria-hidden="true">→</span></p>
-    </a>
-    <a class="research-tile" href="#coop?q=${encodeURIComponent('以數位雙生為基底')}">
-      <p class="methods">數位雙生 · 製程模擬 · 生產排程</p>
-      <h3>先模擬，再改善工廠</h3>
-      <p>把設備與產線搬進虛擬環境，先找出設備瓶頸，再比較不同排程對交期或產出的影響。</p>
-      <p class="example">看案例：數位雙生與機械手臂組裝<span aria-hidden="true">→</span></p>
-    </a>
-    <a class="research-tile" href="#coop?q=${encodeURIComponent('充電樁')}">
-      <p class="methods">大型語言模型 · RAG · 多模態應用</p>
-      <h3>讓生成式 AI 進入工作流程</h3>
-      <p>把文字、影像和設備資料整合成問答、視覺化介面或操作輔助，讓現場人員更容易理解資訊、採取下一步行動。</p>
-      <p class="example">看案例：充電樁維運客服與工單派工<span aria-hidden="true">→</span></p>
-    </a>
-  </div>
-</section>
+${researchStory()}
 <section class="collab-flow" aria-labelledby="collab-flow">
   <h2 id="collab-flow">跟產業合作，學生可以做什麼？</h2>
   <ol>
@@ -532,18 +545,129 @@ pb.innerHTML=Object.entries(g).map(([h,a])=>`<h2>${h}</h2><ol class="list" style
 function autoSpace(){const re1=/([\u4e00-\u9fff])([A-Za-z0-9])/g,re2=/([A-Za-z0-9])([\u4e00-\u9fff])/g;
 [document.querySelector('header'),app,foot].forEach(r=>{const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);const L=[];while(w.nextNode())L.push(w.currentNode);
 L.forEach(n=>{if(n.parentElement.closest('#pb,script,style'))return;const t=n.nodeValue.replace(re1,'$1 $2').replace(re2,'$1 $2');if(t!==n.nodeValue)n.nodeValue=t})})}
-let researchTileObserver;
-function observeResearchTiles(){
-  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  researchTileObserver=new IntersectionObserver((entries,observer)=>{
-    entries.forEach(({target,isIntersecting})=>{
-      if(!isIntersecting)return;
-      target.classList.add('is-entering');
-      target.addEventListener('animationend',()=>target.classList.remove('is-entering'),{once:true});
-      observer.unobserve(target);
-    });
-  },{threshold:.2});
-  app.querySelectorAll('.research-tile').forEach(tile=>researchTileObserver.observe(tile));
+const RESEARCH_STORIES=[
+  {
+    section:'日常服務',
+    title:'從一次挑選，看見使用者需求',
+    question:'同樣在找商品，不同的人為什麼需要不同建議？',
+    body:'我們從瀏覽與選購行為找線索，辨識不同客群的需求，再把這些線索轉成可以比較的推薦方式。',
+    query:'3C零售',
+    caseLabel:'看案例：從零售資料辨識客群',
+    diagram:'從行為資料到推薦',
+    visual:'merge',
+    left:['使用情境','瀏覽與選購行為'],
+    right:['分析方法','偏好建模與客群辨識'],
+    output:['應用方式','依需求提出不同商品建議']
+  },
+  {
+    section:'智慧製造',
+    title:'先在虛擬產線，試一遍改法',
+    question:'想換一種排程或組裝方式，怎麼先知道可不可行？',
+    body:'我們用數位雙生表示設備和作業流程，再用製程模擬與排程比較不同方案。調整能先在虛擬環境試過，才知道值得把什麼帶回現場。',
+    query:'以數位雙生為基底',
+    caseLabel:'看案例：數位雙生與機械手臂組裝',
+    diagram:'從工廠現場到虛擬驗證',
+    visual:'flow',
+    left:['現場條件','機台、工單與作業限制'],
+    right:['虛擬環境','數位雙生與製程模擬'],
+    output:['比較依據','交期、產出或組裝可行性']
+  },
+  {
+    section:'生成式 AI',
+    title:'把現場資訊變成下一步行動',
+    question:'設備出現異常時，維運人員怎麼快速找到處理方式？',
+    body:'生成式 AI 搭配檢索增強生成（RAG），可以先查找手冊與紀錄，再把答案整理成操作建議。文字、影像與設備資料也能一起呈現在介面上，協助現場人員判斷。',
+    query:'充電樁',
+    caseLabel:'看案例：充電樁維運客服與工單派工',
+    diagram:'從維運提問到處理建議',
+    visual:'exchange',
+    left:['現場提問','設備異常要怎麼處理？'],
+    right:['資料依據','手冊、影像與設備紀錄'],
+    output:['應用方式','提供處理建議，銜接工單派工']
+  }
+];
+function storyDiagram(scene){
+  const node=([label,text],output=false)=>`<div class="diagram-node${output?' diagram-output':''}"><small>${label}</small><strong>${text}</strong></div>`;
+  const arrow=symbol=>`<span class="diagram-merge" aria-hidden="true">${symbol}</span>`;
+  const connector=scene.visual==='flow'?arrow('→'):'';
+  const conclusion=scene.visual==='exchange'?'':arrow(scene.visual==='flow'?'→':'↓');
+  return `<div class="story-diagram diagram-${scene.visual}">
+    <p class="diagram-label">${scene.diagram}</p>
+    <div class="diagram-cells">
+      ${node(scene.left)}${connector}${node(scene.right)}${conclusion}${node(scene.output,true)}
+    </div>
+  </div>`;
+}
+function researchStory(){
+  return `<section class="research-directions" id="research-story" aria-labelledby="research-directions">
+    <h2 id="research-directions" tabindex="-1">一個問題，怎麼走進實驗室？</h2>
+    <p class="section-intro">從一次選購、一次排程調整，到一次設備異常。順著三個情境，看看我們怎麼把問題變成可以試驗的做法。</p>
+    <div class="story-layout">
+      <aside class="story-stage" aria-label="研究情境圖解">
+        ${RESEARCH_STORIES.map((scene,i)=>`<div class="story-panel"${i?' hidden':''}>${storyDiagram(scene)}</div>`).join('')}
+        <div class="story-nav" role="group" aria-label="前往研究情境">
+          ${RESEARCH_STORIES.map((scene,i)=>`<button type="button" data-story-step="${i}"${i?'':' aria-current="step"'}>${scene.section}</button>`).join('')}
+        </div>
+      </aside>
+      <div class="story-chapters">
+        ${RESEARCH_STORIES.map((scene,i)=>`<article class="story-chapter${i===0?' is-current':''}" aria-labelledby="story-chapter-${i}">
+          <p class="chapter-domain">${scene.section}</p>
+          <h3 id="story-chapter-${i}" tabindex="-1">${scene.title}</h3>
+          <p class="story-question">${scene.question}</p>
+          <p class="story-body">${scene.body}</p>
+          <a class="case-link" href="#coop?q=${encodeURIComponent(scene.query)}">${scene.caseLabel}<span aria-hidden="true">→</span></a>
+          <div class="story-inline">${storyDiagram(scene)}</div>
+        </article>`).join('')}
+      </div>
+    </div>
+  </section>`;
+}
+let storyListeners;
+function mountResearchStory(){
+  const chapters=[...app.querySelectorAll('.story-chapter')];
+  const panels=[...app.querySelectorAll('.story-panel')];
+  const buttons=[...app.querySelectorAll('[data-story-step]')];
+  const desktop=matchMedia('(min-width:900px) and (min-height:560px)');
+  const reduceMotion=matchMedia('(prefers-reduced-motion:reduce)');
+  storyListeners=new AbortController();
+  const {signal}=storyListeners;
+  let current=0;
+  let frame=0;
+
+  function showChapter(index){
+    if(index===current)return;
+    panels[current].hidden=true;
+    buttons[current].removeAttribute('aria-current');
+    chapters[current].classList.remove('is-current');
+    panels[index].hidden=false;
+    buttons[index].setAttribute('aria-current','step');
+    chapters[index].classList.add('is-current');
+    current=index;
+  }
+  function syncChapter(){
+    frame=0;
+    if(!desktop.matches)return;
+    const readingLine=innerHeight*.49;
+    let index=0;
+    for(const [i,chapter] of chapters.entries()){
+      if(chapter.getBoundingClientRect().top<=readingLine)index=i;
+    }
+    showChapter(index);
+  }
+  function scheduleSync(){
+    if(!frame)frame=requestAnimationFrame(syncChapter);
+  }
+  addEventListener('scroll',scheduleSync,{passive:true,signal});
+  addEventListener('resize',scheduleSync,{signal});
+  signal.addEventListener('abort',()=>cancelAnimationFrame(frame),{once:true});
+  app.querySelector('.story-nav').addEventListener('click',event=>{
+    const button=event.target.closest('[data-story-step]');
+    if(!button)return;
+    const index=Number(button.dataset.storyStep);
+    chapters[index].querySelector('h3').focus({preventScroll:true});
+    chapters[index].scrollIntoView({block:'center',behavior:reduceMotion.matches?'instant':'smooth'});
+  },{signal});
+  syncChapter();
 }
 function route(){
 const [k,query]=(location.hash||'#home').slice(1).split('?');
@@ -554,16 +678,20 @@ nav.classList.remove('open');mb.setAttribute('aria-expanded','false');nav.innerH
   return `<a href="#${id}" ${id===p?'aria-current="page"':''}>${label.slice(split+1)}<small>${label.slice(0,split)}</small></a>`;
 }).join('');
 facebookResize?.disconnect();
-researchTileObserver?.disconnect();
+storyListeners?.abort();
 app.dataset.page=p;
 app.innerHTML=V[p]();foot.innerHTML=FOOT;autoSpace();
 if(p==='home'){
   mountFacebookTimeline();
-  observeResearchTiles();
+  mountResearchStory();
 }
 if(p=='coop'){document.getElementById('q').value=params.get('q')||'';fg.value=CG;CG='';['q','fg','ft','fy','so'].forEach(i=>document.getElementById(i).addEventListener('input',renderCoop));renderCoop()}
 if(p=='pubs'){['pq','pk','py','ps'].forEach(i=>document.getElementById(i).addEventListener('input',renderPubs));renderPubs()}
-document.title=PAGES.find(x=>x[0]==p)[1]+' | Intelligent Systems Lab';scrollTo(0,0);
+document.title=PAGES.find(x=>x[0]==p)[1]+' | Intelligent Systems Lab';
+if(p==='home'&&params.get('section')==='story'){
+  document.getElementById('research-story').scrollIntoView();
+  document.getElementById('research-directions').focus({preventScroll:true});
+}else scrollTo(0,0);
 }
 document.addEventListener('click',ev=>{const gl=ev.target.closest('[data-g]');if(gl)CG=gl.dataset.g;const b=ev.target.closest('[data-z]');if(b){const f=b.dataset.f;let t=0;lbi.onerror=()=>{if(!t++&&f&&!/^data:/.test(lbi.src))lbi.src=W+f+'/v1/fit/w_900,h_900,q_80/'+f.replace(/[^\w.~-]/g,'')};lbi.src=b.dataset.z;lb.showModal()}});
 mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
