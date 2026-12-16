@@ -1,0 +1,11 @@
+# 國立臺北科技大學 工業工程與管理系 - 智慧系統實驗室 (ISLab by 鄭辰仰教授)
+> National Taipei University of Technology (NTUT), Department of Industrial Engineering and Management - Intelligent Systems Laboratory (ISLab).
+
+## 實驗室簡介
+本實驗室隸屬於國立臺北科技大學工業工程與管理系，由鄭辰仰教授指導，致力於智慧製造、人工智慧資訊應用、生產排程與系統最佳化、數位轉型等領域之學術研究與產學合作。
+
+## 網站導覽
+- [首頁 (Home)](https://ntut-iem-islab.github.io/#home): 實驗室核心宗旨與最新動態
+- [研究領域 (Research)](https://ntut-iem-islab.github.io/#research): 智慧製造、AI 演算法應用、系統最佳化與數位轉型
+- [研究團隊 (Members)](https://ntut-iem-islab.github.io/#members): 指導教授與博碩士研究生團隊
+- [發表著作與計畫 (Publications)](https://ntut-iem-islab.github.io/#publications): 期刊論文、國際研討會論文與國科會／產學合作計畫
