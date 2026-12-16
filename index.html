@@ -140,6 +140,37 @@ footer :focus-visible{outline:2px solid #fff;outline-offset:3px}
 .collab-flow a{color:var(--acc);font-weight:700;text-decoration-color:currentColor}
 @media(max-width:760px){.vision-hero h1{font-size:clamp(2rem,7.6vw,3.5rem)}.hero-identity{margin-bottom:17px}.hero-summary{margin-top:14px}.direction-grid,.collab-flow ol{grid-template-columns:minmax(0,1fr);gap:22px}.research-tile .example{margin:0}.collab-flow ol{gap:12px}}
 
+
+.project-timeline{--axis:18px;margin-top:22px}
+.timeline-year{position:relative;margin-left:var(--axis);padding-left:22px;border-left:1px solid #bacfc7}
+.timeline-year:last-child{border-left-color:transparent}
+.timeline-year::before{content:"";position:absolute;left:-6px;top:22px;width:10px;height:10px;border:2px solid #397b70;background:var(--bg);border-radius:50%;box-sizing:border-box}
+.timeline-year[open]::before{background:#397b70}
+.timeline-year summary{position:relative;display:flex;align-items:center;gap:12px;padding:11px 14px 11px 0;min-height:49px;cursor:pointer;list-style:none;color:var(--ink);border-bottom:1px solid var(--line)}
+.timeline-year summary::-webkit-details-marker{display:none}
+.timeline-year summary::after{content:"";width:7px;height:7px;border-right:2px solid #397b70;border-bottom:2px solid #397b70;margin-left:auto;transform:rotate(45deg)}
+.timeline-year[open] summary::after{transform:rotate(225deg)}
+.timeline-year summary:hover,.timeline-year summary:focus-visible{color:#24685d;background:#eaf1ec}
+.timeline-year summary:focus-visible{outline:2px solid #397b70;outline-offset:2px}
+.timeline-year-label{font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.timeline-year summary small{font-size:.83rem;color:var(--steel)}
+.timeline-entries{list-style:none;margin:0;padding:0}
+.timeline-entries li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:11px;padding:14px 0 13px;border-bottom:1px solid var(--line)}
+.timeline-project-title{display:block;color:var(--ink);font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+.timeline-meta{display:flex;flex-wrap:wrap;gap:0 14px;color:var(--steel);font-size:.83rem;margin-top:3px;font-variant-numeric:tabular-nums}
+.timeline-project-icon{display:grid;place-items:center;width:25px;height:25px;background:#e7f0ec;color:#276d63}
+.timeline-project-icon::before,.timeline-project-icon::after{content:"";grid-area:1/1;display:block;box-sizing:border-box}
+.timeline-project-icon[data-kind="research"]::before{width:12px;height:12px;border:1.5px solid currentColor;border-radius:50%}
+.timeline-project-icon[data-kind="research"]::after{width:4px;height:4px;border-radius:50%;background:currentColor}
+.timeline-project-icon[data-kind="industry"]::before{width:13px;height:10px;border:1.5px solid currentColor;margin-top:3px}
+.timeline-project-icon[data-kind="industry"]::after{width:6px;height:4px;border:1.5px solid currentColor;margin-top:-8px}
+.timeline-project-icon[data-kind="education"]::before{width:12px;height:14px;border:1.5px solid currentColor}
+.timeline-project-icon[data-kind="education"]::after{width:6px;height:5px;border-block:1.5px solid currentColor}
+@media(prefers-reduced-motion:no-preference){
+.timeline-year[open] .timeline-entries{animation:timeline-enter .24s ease-out}
+@keyframes timeline-enter{from{opacity:.72;translate:0 -4px}to{opacity:1;translate:none}}
+}
+@media(max-width:600px){.project-timeline{--axis:7px}.timeline-year{padding-left:15px}.timeline-meta{display:grid}.timeline-entries li{gap:8px}}
 </style></head><body>
 <a class="skip" href="#app">跳到主要內容</a>
 <header><div class="site-header"><div class="top"><a class="brand" href="#home"><b>智慧型製造系統實驗室</b><span>Intelligent Systems Laboratory</span></a><button id="mb" type="button" aria-expanded="false" aria-controls="nav" aria-label="選單">
@@ -224,7 +255,7 @@ const PR=`科|生成式 AI 強化智慧夾取與示範學習的工業組裝人�
 他|即時機車快遞車輛路線規劃模式分析與求解策略(工研院)|2014-05-15~2014-11-15
 他|生產績效評量系統之規劃與建置(財團法人金屬工業研究中心)|2014-05-01~2014-10-31
 他|城市物流服務-宅配企業營運管理機制調查與資通訊科技導入建議(工研院)|2014-03-25~2014-06-30
-科|整合粒子群最佳化演算法於多階平行機台與批量分割排程之研究-以晶矽太陽能電池為例(1/2)(科技部)|2013-08-01~2015-07-31`.split('\n').map((l,i)=>{const[a,b,c,source]=l.split('|');return{n:i+1,type:PT[a],g:GP[a],title:b,period:c,year:c.slice(0,4),source}});
+科|整合粒子群最佳化演算法於多階平行機台與批量分割排程之研究-以晶矽太陽能電池為例(1/2)(科技部)|2013-08-01~2015-07-31`.split('\n').map((l,i)=>{const[a,b,c]=l.split('|');return{n:i+1,type:PT[a],g:GP[a],title:b,period:c,year:c.slice(0,4)}});
 const TEAM=[['Master\'s Programs — First Year','114級 國立臺北科技大學 工業工程與管理系',['曾裕翔','施孟伶','李友維']],
 ['Master\'s Programs — Second Year','113級 國立臺北科技大學 工業工程與管理系',['林羿慶','戴翊如','鄭羽彤','劉俐秀']],
 ['Graduates','112級 國立臺北科技大學 工業工程與管理系',['黃翊寧','江芮宇','許菀芸','莊雅涵']],
@@ -454,10 +485,10 @@ ${['產學','國科會'].map(g=>{const L=PR.filter(p=>p.g==g).sort((x,y)=>y.peri
 <h2>指導教授</h2><div class="pf sm"><img src="${PROFIMG}" width="260" height="260" alt="鄭辰仰 教授" loading="lazy"><div><p><b>鄭辰仰 教授</b>，美國賓州州立大學工業工程博士。研究專長：先進規劃與排程｜產業營運模式分析｜精實管理｜生成式AI。<a href="#prof">閱讀完整簡介</a></p></div></div></div>`,
 prof:()=>`${PROF}<h2>榮譽事蹟</h2><div class="tl">${HON.map(([y,a])=>`<h3>${y}/</h3><ul>${a.map(x=>`<li>${e(x)}</li>`).join('')}</ul>`).join('')}</div>`,
 coop:()=>`<h1>產學計畫<small>Industry–University Cooperative Projects</small></h1>
-<p class="meta">資料來源：實驗室提供、<a href="https://ntut.elsevierpure.com/en/persons/chen-yang-cheng/projects/">臺北科大研究計畫資料庫</a>、<a href="https://cuc174.wixsite.com/cycheng/achievement">實驗室舊站</a></p>
-<div class="tools"><input id="q" type="search" placeholder="關鍵字搜尋" aria-label="關鍵字搜尋"><select id="fg" aria-label="計畫分類"><option value="">全部計畫</option><option value="產學">產學計畫</option><option value="國科會">國科會計畫</option><option value="教育部與校內">教育部與校內</option></select><select id="ft"><option value="">全部類型</option>${[...new Set(PR.map(p=>p.type))].map(t=>`<option>${t}</option>`).join('')}</select><select id="fy"><option value="">全部年度</option>${[...new Set(PR.map(p=>p.year))].map(t=>`<option>${t}</option>`).join('')}</select><select id="so"><option value="d">起始日 新→舊</option><option value="a">起始日 舊→新</option><option value="n">列表順序</option></select></div>
-<p class="meta" id="cnt"></p><ol class="list" id="pl" style="list-style:none"></ol>`,
-pubs:()=>`<h1>研究著作<small>Journal papers, book chapters and conference papers</small></h1><p class="meta">公開書目來源：<a href="https://academic.ntut.edu.tw/1781/1556/2107/">臺北科大學術資源網</a></p><div class="tools"><input id="pq" type="search" placeholder="關鍵字搜尋" aria-label="關鍵字搜尋"><select id="pk"><option value="">全部類型</option>${[...new Set(PUB.map(p=>p.k))].map(t=>`<option>${t}</option>`).join('')}</select><select id="py"><option value="">全部年度</option>${[...new Set(PUB.map(p=>p.y))].sort().reverse().map(t=>`<option>${t}</option>`).join('')}</select><select id="ps"><option value="d">年份 新→舊</option><option value="n">清單順序</option><option value="a">年份 舊→新</option></select></div><p class="meta" id="pc"></p><div id="pb"></div>`,
+
+<div class="tools"><input id="q" type="search" placeholder="關鍵字搜尋" aria-label="關鍵字搜尋"><select id="fg" aria-label="計畫分類"><option value="">全部計畫</option><option value="產學">產學計畫</option><option value="國科會">國科會計畫</option><option value="教育部與校內">教育部與校內</option></select><select id="ft"><option value="">全部類型</option>${[...new Set(PR.map(p=>p.type))].map(t=>`<option>${t}</option>`).join('')}</select><select id="fy"><option value="">全部年度</option>${[...new Set(PR.map(p=>p.year))].sort().reverse().map(t=>`<option>${t}</option>`).join('')}</select><select id="so"><option value="d">起始日 新→舊</option><option value="a">起始日 舊→新</option></select></div>
+<p class="meta" id="cnt" role="status"></p><div class="project-timeline" id="pl"></div>`,
+pubs:()=>`<h1>研究著作<small>Journal papers, book chapters and conference papers</small></h1><div class="tools"><input id="pq" type="search" placeholder="關鍵字搜尋" aria-label="關鍵字搜尋"><select id="pk"><option value="">全部類型</option>${[...new Set(PUB.map(p=>p.k))].map(t=>`<option>${t}</option>`).join('')}</select><select id="py"><option value="">全部年度</option>${[...new Set(PUB.map(p=>p.y))].sort().reverse().map(t=>`<option>${t}</option>`).join('')}</select><select id="ps"><option value="d">年份 新→舊</option><option value="n">清單順序</option><option value="a">年份 舊→新</option></select></div><p class="meta" id="pc"></p><div id="pb"></div>`,
 team:()=>{let c=0;const T=TEAM.map(([h,sc,n])=>{const o=c;c+=n.length;return{h,sc,n,o,y:+(sc.match(/(\d+)級/)||[0,0])[1]}}).sort((a,b)=>b.y-a.y);
 const now=new Date(),ay=now.getFullYear()-1911-(now.getMonth()<7?1:0);/* 學年度：8 月起算 */
 const st=y=>{const n=ay-y+1;return n<=1?'碩士班一年級':n==2?'碩士班二年級':'畢業校友'};
@@ -469,10 +500,28 @@ join:()=>`<h1>加入我們<small>Join the lab</small></h1><p class="lead">想用
 <dl class="kv"><div><dt>聯絡信箱</dt><dd><a href="mailto:cycheng@ntut.edu.tw?subject=${encodeURIComponent('想了解加入智慧型製造系統實驗室')}">cycheng@ntut.edu.tw</a></dd></div><div><dt>實驗室位置</dt><dd>106 臺北市大安區忠孝東路三段1號<br>宏裕科技研究大樓 543室</dd></div><div><dt>電話</dt><dd>(02) 2771-2171 #2341</dd></div><div><dt>所屬系所</dt><dd><a href="https://iem.ntut.edu.tw/index.php">國立臺北科技大學 工業工程與管理系</a></dd></div><div><dt>研究領域</dt><dd>先進規劃與排程｜大數據分析與應用｜產業營運模式分析｜精實管理｜生成式AI</dd></div></dl>
 <h2>來信時可以附上</h2><ul class="rows"><li><span class="k">自我介紹</span><div>就讀學校與科系、年級。</div></li><li><span class="k">學習背景</span><div>修過的相關課程或做過的專題，成績單若方便也可附上。</div></li><li><span class="k">研究興趣</span><div>對哪個研究領域或哪一筆計畫有興趣，想了解什麼。</div></li></ul>
 <h2>來信前可以先看</h2><ul class="rows"><li><span class="k"><a href="#coop">產學計畫</a></span><div>實驗室做過的計畫與合作單位。</div></li><li><span class="k"><a href="#pubs">研究著作</a></span><div>發表過的論文。</div></li><li><span class="k"><a href="#team">團隊成員</a></span><div>目前與畢業的學長姐。</div></li></ul>`};
-function renderCoop(){const q=document.getElementById('q').value.trim().toLowerCase(),g=fg.value,t=ft.value,y=fy.value,s=so.value;
-let L=PR.filter(p=>(!g||p.g==g)&&(!t||p.type==t)&&(!y||p.year==y)&&(!q||(p.title+p.type+p.period).toLowerCase().includes(q)));
-if(s!='n')L=[...L].sort((a,b)=>(s=='d'?-1:1)*a.period.localeCompare(b.period));
-cnt.textContent=`顯示 ${L.length} / ${PR.length}`;pl.innerHTML=L.map(p=>`<li><span class="yr">${p.year}</span><div>${e(p.title)}<br><span class="meta">${p.type}　${fmt(p)}${p.source==='lab'?'　·　實驗室提供':''}</span></div></li>`).join('')||'<li class="empty">沒有符合的項目</li>';autoSpace()}
+function renderCoop(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  const g=fg.value,t=ft.value,y=fy.value,ascending=so.value==='a';
+  const matching=PR.filter(p=>(!g||p.g===g)&&(!t||p.type===t)&&(!y||p.year===y)&&(!q||(p.title+p.type+p.period).toLowerCase().includes(q)));
+  matching.sort((a,b)=>(ascending?1:-1)*a.period.localeCompare(b.period));
+
+  const years=new Map();
+  for(const project of matching){
+    if(!years.has(project.year))years.set(project.year,[]);
+    years.get(project.year).push(project);
+  }
+  cnt.textContent=`顯示 ${matching.length} / ${PR.length}`;
+  pl.innerHTML=[...years].map(([year,projects],i)=>{
+    const items=projects.map(project=>{
+      const kind=project.type==='國科會專題研究計畫'?'research':project.g==='教育部與校內'?'education':'industry';
+      return `<li><span class="timeline-project-icon" data-kind="${kind}" aria-hidden="true"></span><div><span class="timeline-project-title">${e(project.title)}</span><span class="timeline-meta"><span>${e(project.type)}</span><span>${fmt(project)}</span></span></div></li>`;
+    }).join('');
+    const expanded=Boolean(q||t||y)||i<2;
+    return `<details class="timeline-year"${expanded?' open':''}><summary><strong class="timeline-year-label">${year}</strong><small>${projects.length} 項計畫</small></summary><ul class="timeline-entries">${items}</ul></details>`;
+  }).join('')||'<div class="empty">沒有符合的項目</div>';
+  autoSpace();
+}
 function renderPubs(){const q=pq.value.trim().toLowerCase(),k=pk.value,y=py.value,o=ps.value;
 let L=PUB.filter(p=>(!k||p.k==k)&&(!y||p.y==y)&&(!q||p.t.toLowerCase().includes(q)));
 if(o!='n')L=[...L].sort((a,b)=>(o=='d'?-1:1)*a.y.localeCompare(b.y));
