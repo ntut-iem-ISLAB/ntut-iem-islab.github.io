@@ -40,13 +40,13 @@ p{margin:.6em 0;max-width:42em}.sub,.meta{color:var(--steel)}.meta{font-size:.85
 .btn:hover{background:#e1f3e9;border-color:#e1f3e9;color:#142b34}.btn.ghost:hover{background:transparent;color:#b5dace;border-color:transparent;border-bottom-color:#b5dace}
 .hero a:focus-visible{outline-color:#b5dace}
 .hero-photo{margin:0;min-width:0}
-.hero-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 43%;background:#314a4e}
+.hero-photo img{display:block;width:100%;height:auto;background:#314a4e}
 .hero-photo figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:9px;color:#d0e0da;font-size:.79rem}
 .hero-photo a{color:inherit}
 .project-overview{gap:0 clamp(28px,5vw,72px)}
 .home-content .grp>p:last-child a,.news-facebook p a,.pf.sm a{color:var(--acc);font-weight:600;text-decoration-color:currentColor}
 @media(max-width:870px){.site-header{grid-template-columns:1fr;gap:0;padding-top:12px;min-height:0}nav{justify-content:flex-start;margin-top:6px}.hero-inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}.hero h1{font-size:clamp(2.1rem,5vw,4rem)}}
-@media(max-width:760px){.site-header{padding-block:10px}.hero-inner{grid-template-columns:minmax(0,1fr);gap:26px;padding-block:34px 27px}.hero h1{font-size:clamp(2.35rem,8vw,4rem)}.hero-photo img{aspect-ratio:3/2}.hero-school{font-size:.79rem;margin-bottom:15px}.hero .fields{margin-top:18px}}
+@media(max-width:760px){.site-header{padding-block:10px}.hero-inner{grid-template-columns:minmax(0,1fr);gap:26px;padding-block:34px 27px}.hero h1{font-size:clamp(2.35rem,8vw,4rem)}.hero-school{font-size:.79rem;margin-bottom:15px}.hero .fields{margin-top:18px}}
 /* professor photo */
 .pf{display:grid;grid-template-columns:200px 1fr;gap:8px 32px;align-items:end;margin-bottom:8px}.pf img{width:200px;height:200px;object-fit:cover;display:block}.pf.sm{grid-template-columns:120px 1fr;align-items:start}.pf.sm img{width:120px;height:120px}.pf.sm p{margin-top:0}
 @media(max-width:600px){.pf{grid-template-columns:1fr}.pf.sm{grid-template-columns:96px 1fr}.pf.sm img{width:96px;height:96px}}
@@ -320,7 +320,7 @@ home:()=>`<section class="hero" aria-labelledby="home-title">
       <p class="cta"><a class="btn" href="#coop">查看產學計畫</a><a class="btn ghost" href="#pubs">瀏覽研究著作</a><a class="btn ghost" href="#team">認識團隊成員</a></p>
     </div>
     <figure class="hero-photo">
-      <img src="${src(LIFE[5])}" alt="智慧型製造系統實驗室師生合照" fetchpriority="high">
+      <img src="isl-team-hero.webp" width="960" height="720" alt="智慧型製造系統實驗室師生合照" fetchpriority="high">
       <figcaption><span>實驗室師生合影</span><a href="#life">瀏覽實驗室生活</a></figcaption>
     </figure>
   </div>
