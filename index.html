@@ -124,6 +124,35 @@ footer :focus-visible{outline:2px solid #fff;outline-offset:3px}
 .collab-flow li strong{display:block;color:var(--ink);margin-bottom:4px}
 .collab-flow a{color:var(--acc);font-weight:700;text-decoration-color:currentColor}
 @media(max-width:760px){.vision-hero h1{font-size:clamp(2rem,7.6vw,3.5rem)}.hero-identity{margin-bottom:17px}.hero-summary{margin-top:14px}.direction-grid,.collab-flow ol{grid-template-columns:minmax(0,1fr);gap:22px}.direction-grid .example{margin:0}.collab-flow ol{gap:12px}}
+
+/* Interactive scheduling example */
+.direction-grid .example a{color:var(--acc);font-weight:600;text-decoration-color:currentColor}
+.schedule-demo{scroll-margin-top:105px;margin-top:clamp(36px,7vw,80px);padding:clamp(20px,4vw,44px);background:#0c2631;color:#e7f3f1}
+.schedule-demo h2{margin:0 0 8px;padding:0;border:0;color:#fff}
+.schedule-demo p{margin:0;color:#c9dfdd}
+.schedule-demo fieldset{border:0;margin:21px 0;padding:0}
+.schedule-demo legend{padding:0 0 8px;color:#d9ece9;font-size:.85rem;font-weight:700}
+.schedule-controls{display:flex;gap:8px;flex-wrap:wrap}
+.schedule-controls label{display:flex;align-items:center;gap:8px;padding:7px 12px;cursor:pointer;border:1px solid #65898b;color:#f6fbfa;font-size:.9rem}
+.schedule-controls label:has(input:checked){background:#b4e6dc;border-color:#b4e6dc;color:#0c2631}
+.schedule-controls input{margin:0;accent-color:#1f675d}
+.schedule-controls input:focus-visible{outline-color:currentColor}
+.schedule-results{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(18px,4vw,48px);align-items:start}
+.schedule-results h3{color:#f3fbfa;margin:0 0 7px}
+.schedule-timeline{display:flex;list-style:none;margin:0;padding:0;gap:2px}
+.schedule-timeline li{flex-grow:var(--hours);flex-basis:0;min-width:0;text-align:center;padding:9px 0;color:#102e34;background:#aee0d7;font-weight:700}
+.schedule-timeline li:nth-child(even){background:#d8ece0}
+.schedule-axis{display:flex;justify-content:space-between;font-size:.77rem;margin-top:3px;color:#c9dfdd}
+.schedule-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0 8px}
+.schedule-metrics div{border-top:1px solid #65898b;padding-top:6px}
+.schedule-metrics dt{font-size:.79rem;color:#c9dfdd}
+.schedule-metrics dd{margin:0;color:#fff;font-size:1.3rem;font-weight:700;font-variant-numeric:tabular-nums}
+.schedule-demo #schedule-insight{font-size:.83rem;line-height:1.55}
+.schedule-demo table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.86rem;color:#e7f3f1;font-variant-numeric:tabular-nums}
+.schedule-demo caption{text-align:left;margin-bottom:8px;font-weight:700;color:#fff}
+.schedule-demo th,.schedule-demo td{padding:6px 4px;text-align:left;border-bottom:1px solid #486969}
+.schedule-demo [data-late="true"]{font-weight:700;color:#ffd1a3}
+@media(max-width:760px){.schedule-results{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <a class="skip" href="#app">跳到主要內容</a>
 <header><div class="site-header"><div class="top"><a class="brand" href="#home"><b>智慧型製造系統實驗室</b><span>Intelligent Systems Laboratory</span></a><button id="mb" type="button" aria-expanded="false" aria-controls="nav" aria-label="選單">
@@ -381,7 +410,7 @@ home:()=>`<section class="hero vision-hero" aria-labelledby="home-title">
       <p class="hero-identity">智慧型製造系統實驗室 · Intelligent Systems Laboratory</p>
       <h1 id="home-title"><span>從產業現場出發，</span><span>做出可用的系統</span></h1>
       <p class="hero-summary">我們從工廠現場與日常服務找問題，用工業工程和生成式 AI 做出原型，再透過模擬或實驗，驗證方法是否真的有幫助。</p>
-      <p class="cta"><a class="btn" href="#coop">看產學合作案例</a><a class="btn ghost" href="#join">了解如何加入</a></p>
+      <p class="cta"><a class="btn" href="#coop">看產學合作案例</a><a class="btn ghost" href="#home?section=schedule">試玩排程</a><a class="btn ghost" href="#join">了解如何加入</a></p>
     </div>
     <figure class="hero-photo">
       <img src="isl-team-hero.webp" width="960" height="720" alt="智慧型製造系統實驗室師生合照" fetchpriority="high">
@@ -398,20 +427,45 @@ home:()=>`<section class="hero vision-hero" aria-labelledby="home-title">
       <p class="methods">推薦系統 · 偏好建模 · 資料分析</p>
       <h3>讓日常服務更懂使用者</h3>
       <p>從使用者行為和偏好出發，設計商品或服務推薦，再比較哪些結果真的符合需求。</p>
-      <p class="example">應用情境：從零售資料辨識客群與需求。</p>
+      <p class="example"><a href="#coop?q=${encodeURIComponent('3C零售')}">看案例：從零售資料辨識客群與需求</a></p>
     </article>
     <article>
       <p class="methods">數位雙生 · 製程模擬 · 生產排程</p>
       <h3>先模擬，再改善工廠</h3>
       <p>把設備與產線搬進虛擬環境，先找出設備瓶頸，再比較不同排程對交期或產出的影響。</p>
-      <p class="example">研究案例：數位雙生用於機械手臂辨識、夾取與組裝。</p>
+      <p class="example"><a href="#coop?q=${encodeURIComponent('以數位雙生為基底')}">看案例：數位雙生與機械手臂組裝</a></p>
     </article>
     <article>
       <p class="methods">大型語言模型 · RAG · 多模態應用</p>
       <h3>讓生成式 AI 進入工作流程</h3>
       <p>把文字、影像和設備資料整合成問答、視覺化介面或操作輔助，讓現場人員更容易理解資訊、採取下一步行動。</p>
-      <p class="example">研究案例：充電樁維運客服與工單派工整合。</p>
+      <p class="example"><a href="#coop?q=${encodeURIComponent('充電樁')}">看案例：充電樁維運客服與工單派工</a></p>
     </article>
+  </div>
+</section>
+<section id="schedule-demo" class="schedule-demo" aria-labelledby="schedule-title">
+  <h2 id="schedule-title" tabindex="-1">試試看：四張工單，你會先做哪一張？</h2>
+  <p>用一台機台處理四張工單。切換排程規則，比較哪種方式能讓工單更快完成，哪種能減少逾期。這是示範資料。</p>
+  <fieldset>
+    <legend>選擇排程規則</legend>
+    <div class="schedule-controls">
+      <label><input type="radio" name="schedule-rule" value="due" checked>交期最早優先（EDD）</label>
+      <label><input type="radio" name="schedule-rule" value="duration">工時最短優先（SPT）</label>
+    </div>
+  </fieldset>
+  <div class="schedule-results">
+    <div>
+      <h3>加工順序</h3>
+      <ol id="schedule-timeline" class="schedule-timeline" aria-hidden="true"></ol>
+      <div id="schedule-axis" class="schedule-axis" aria-hidden="true"></div>
+      <dl id="schedule-metrics" class="schedule-metrics"></dl>
+      <p id="schedule-insight" role="status" aria-atomic="true"></p>
+    </div>
+    <table>
+      <caption>工單明細（小時）</caption>
+      <thead><tr><th scope="col">工單</th><th scope="col">工時</th><th scope="col">交期</th><th scope="col">完工</th><th scope="col">逾期</th></tr></thead>
+      <tbody id="schedule-rows"></tbody>
+    </table>
   </div>
 </section>
 <section class="collab-flow" aria-labelledby="collab-flow">
@@ -467,7 +521,33 @@ pb.innerHTML=Object.entries(g).map(([h,a])=>`<h2>${h}</h2><ol class="list" style
 function autoSpace(){const re1=/([\u4e00-\u9fff])([A-Za-z0-9])/g,re2=/([A-Za-z0-9])([\u4e00-\u9fff])/g;
 [document.querySelector('header'),app,foot].forEach(r=>{const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);const L=[];while(w.nextNode())L.push(w.currentNode);
 L.forEach(n=>{if(n.parentElement.closest('#pb,script,style'))return;const t=n.nodeValue.replace(re1,'$1 $2').replace(re2,'$1 $2');if(t!==n.nodeValue)n.nodeValue=t})})}
-function route(){const k=(location.hash||'#home').slice(1);const p=V[k]?k:'home';
+function renderScheduleDemo(){
+  const form = document.querySelector('.schedule-demo');
+  const jobs = [
+    {id:'A', duration:5, due:5}, {id:'B', duration:2, due:12},
+    {id:'C', duration:3, due:6}, {id:'D', duration:1, due:10}
+  ];
+  const rule = form.querySelector('input:checked').value;
+  let elapsed = 0;
+  const ordered = jobs.sort((a,b)=>a[rule]-b[rule]).map(job=>{
+    elapsed += job.duration;
+    return {...job, finish:elapsed, late:Math.max(0,elapsed-job.due)};
+  });
+  const average = (ordered.reduce((sum,job)=>sum+job.finish,0)/ordered.length).toFixed(2);
+  const late = ordered.reduce((sum,job)=>sum+job.late,0);
+  form.querySelector('#schedule-timeline').innerHTML = ordered.map(job=>`<li style="--hours:${job.duration}">${job.id}</li>`).join('');
+  form.querySelector('#schedule-axis').innerHTML = `<span>開始 0</span><span>完工 ${elapsed} 小時</span>`;
+  form.querySelector('#schedule-metrics').innerHTML = `<div><dt>平均完工時間</dt><dd>${average} 小時</dd></div><div><dt>總逾期時間</dt><dd>${late} 小時</dd></div>`;
+  form.querySelector('#schedule-rows').innerHTML = ordered.map(job=>`<tr><th scope="row">${job.id}</th><td>${job.duration}</td><td>${job.due}</td><td>${job.finish}</td><td data-late="${job.late>0}">${job.late}</td></tr>`).join('');
+  const context = rule==='due'
+    ? '這組工單優先處理接近交期的工作，總逾期較少，但工單平均要等更久才做完。'
+    : '這組工單讓短工時的工作先完成，平均完工較快，但工單 A 因交期早而逾期較久。';
+  form.querySelector('#schedule-insight').textContent = context;
+}
+function route(){
+const [k,query]=(location.hash||'#home').slice(1).split('?');
+const p=Object.hasOwn(V,k)?k:'home';
+const params=new URLSearchParams(query);
 nav.classList.remove('open');mb.setAttribute('aria-expanded','false');nav.innerHTML=PAGES.map(([id,label])=>{
   const split=label.lastIndexOf(' ');
   return `<a href="#${id}" ${id===p?'aria-current="page"':''}>${label.slice(split+1)}<small>${label.slice(0,split)}</small></a>`;
@@ -475,10 +555,18 @@ nav.classList.remove('open');mb.setAttribute('aria-expanded','false');nav.innerH
 facebookResize?.disconnect();
 app.dataset.page=p;
 app.innerHTML=V[p]();foot.innerHTML=FOOT;autoSpace();
-if(p==='home')mountFacebookTimeline();
-if(p=='coop'){fg.value=CG;CG='';['q','fg','ft','fy','so'].forEach(i=>document.getElementById(i).addEventListener('input',renderCoop));renderCoop()}
+if(p==='home'){
+  mountFacebookTimeline();
+  app.querySelector('.schedule-demo fieldset').addEventListener('change',renderScheduleDemo);
+  renderScheduleDemo();
+}
+if(p=='coop'){document.getElementById('q').value=params.get('q')||'';fg.value=CG;CG='';['q','fg','ft','fy','so'].forEach(i=>document.getElementById(i).addEventListener('input',renderCoop));renderCoop()}
 if(p=='pubs'){['pq','pk','py','ps'].forEach(i=>document.getElementById(i).addEventListener('input',renderPubs));renderPubs()}
-document.title=PAGES.find(x=>x[0]==p)[1]+' | Intelligent Systems Lab';p=='contact'?foot.scrollIntoView():scrollTo(0,0)}
+document.title=PAGES.find(x=>x[0]==p)[1]+' | Intelligent Systems Lab';if(p==='home'&&params.get('section')==='schedule'){
+  document.getElementById('schedule-demo').scrollIntoView();
+  document.getElementById('schedule-title').focus({preventScroll:true});
+}else scrollTo(0,0);
+}
 document.addEventListener('click',ev=>{const gl=ev.target.closest('[data-g]');if(gl)CG=gl.dataset.g;const b=ev.target.closest('[data-z]');if(b){const f=b.dataset.f;let t=0;lbi.onerror=()=>{if(!t++&&f&&!/^data:/.test(lbi.src))lbi.src=W+f+'/v1/fit/w_900,h_900,q_80/'+f.replace(/[^\w.~-]/g,'')};lbi.src=b.dataset.z;lb.showModal()}});
 mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 addEventListener('hashchange',route);route();
