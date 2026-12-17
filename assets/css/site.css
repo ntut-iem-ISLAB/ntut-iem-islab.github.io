@@ -253,7 +253,7 @@ header.is-scrolled {
 }
 .lab-stats dl {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px clamp(12px, 3vw, 34px);
   margin: 0;
 }
@@ -276,7 +276,6 @@ header.is-scrolled {
   letter-spacing: -.04em;
 }
 .lab-stat-unit { margin-inline-start: .34em; font-size: .78rem; }
-.lab-stats .meta { max-width: none; margin: .4em 0 0; }
 .lab-stat-readable {
   position: absolute;
   width: 1px;
