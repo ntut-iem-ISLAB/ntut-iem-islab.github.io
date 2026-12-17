@@ -84,10 +84,7 @@ ${researchStory()}
 <h2>最新消息</h2>
 <div class="news-layout">
   ${facebookTimeline()}
-  <section aria-labelledby="news-archive">
-    <h3 id="news-archive">歷年活動與榮譽</h3>
-    <ul class="rows"><li><span class="k">2020/08/07</span><div><h3 style="margin-top:0">老師生日聚餐</h3><p>邀請實驗室夥伴以及畢業學長姐們，一同回來團聚用餐，祝賀老師生日快樂，身體健康~</p><div class="ph" style="margin-top:12px">${img('1a1707_6f6c3fd28b52443f8212e5eddc5a44f8~mv2.jpg','2020/08/07 鄭家聚餐')}${img('1a1707_5aaf5b97d491442cb4ae4ea27a62ef95~mv2.jpg','2020/08/07 鄭家聚餐')}</div></div></li>
-<li><span class="k">2019</span><div><h3 style="margin-top:0">SOLOMON AI Vision Camp 第二名</h3><p>鄭老師研究團隊參與 2019 SOLOMON AI Vision Camp 競賽，得到第二名佳績，成績斐然，在此恭喜各位~</p></div></li></ul></section></div>
+</div>
 ${['產學','國科會'].map(g=>{const L=PR.filter(p=>p.g==g).sort((x,y)=>y.period.localeCompare(x.period));return`<section class="grp"><h2>${g=='產學'?'產學計畫':'國科會計畫'}<small>共 ${L.length} 項</small></h2><p class="meta">${g=='產學'?'企業、政府與其他單位委託':'國科會（科技部）專題研究與產學合作'}，最近的計畫：</p><ul class="rows tight">${L.slice(0,5).map(p=>`<li><span class="yr">${p.year}</span><div>${e(p.title)}<br><span class="meta">${fmt(p)}</span></div></li>`).join('')}</ul><p><a href="#coop" data-g="${g}">查看全部${L.length}項${g=='產學'?'產學計畫':'國科會計畫'}</a></p></section>`}).join('').replace(/^/,'<div class="two project-overview">')+'</div>'}
 <h2>指導教授</h2><div class="pf sm"><img src="${PROFIMG}" width="260" height="260" alt="鄭辰仰 教授" loading="lazy"><div><p><b>鄭辰仰 教授</b>，美國賓州州立大學工業工程博士。研究專長：先進規劃與排程｜產業營運模式分析｜精實管理｜生成式AI。<a href="#prof">閱讀完整簡介</a></p></div></div></div>`,
 prof:()=>`${PROF}
