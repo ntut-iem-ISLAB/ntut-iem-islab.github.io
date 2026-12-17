@@ -43,10 +43,11 @@ export const views={
 home:()=>`<section class="hero vision-hero" aria-labelledby="home-title">
   <canvas class="hero-network" aria-hidden="true"></canvas>
   <div class="hero-inner">
-    <div>
+    <div class="hero-copy">
       <p class="hero-school">國立臺北科技大學 · 工業工程與管理系</p>
-      <p class="hero-identity">智慧型製造系統實驗室 · Intelligent Systems Laboratory</p>
-      <h1 id="home-title"><span>從產業現場出發，</span><span>做出可用的系統</span></h1>
+      <h1 id="home-title">智慧型製造系統實驗室</h1>
+      <p class="hero-identity" lang="en">Intelligent Systems Laboratory</p>
+      <p class="hero-mission"><span>從產業現場出發，</span><wbr><span>做出可用的系統</span></p>
       <p class="hero-summary">我們從工廠現場與日常服務找問題，用工業工程和生成式 AI 做出原型，再透過模擬或實驗，驗證方法是否真的有幫助。</p>
       <div class="hero-topics">
         <p class="hero-topics-label" id="hero-topics-label">研究方向</p>
