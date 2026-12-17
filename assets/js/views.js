@@ -20,14 +20,11 @@ export const FOOT=`<div class="ft" id="contact"><div><hr><h2>CONTACT</h2><p>106 
 </div>`;
 
 function labStats() {
-  const awardPattern = /獎|優勝|佳作|第[一二三四五六七八九十0-9]+名|優良導師|Best Student Paper/i;
   const projects = PR.filter(({g}) => g === '國科會' || g === '產學').length;
   const students = new Set(TEAM.flatMap(([, , names]) => names.map(name => name.trim())).filter(Boolean)).size;
-  const awards = HON.flatMap(([, records]) => records).filter(record => awardPattern.test(record)).length;
   const totals = [
     ['歷年國科會與產學計畫總數', projects, '項', '#coop'],
-    ['培育碩博士生人數', students, '位', '#team'],
-    ['獲獎紀錄數', awards, '筆', '#prof']
+    ['研究生與校友人數', students, '位', '#team']
   ];
   const numberFormat = new Intl.NumberFormat('zh-TW');
   return `<section class="lab-stats" aria-labelledby="lab-stats-title">
@@ -40,7 +37,6 @@ function labStats() {
           <span class="lab-stat-readable">${formatted} ${unit}</span></dd>
       </div>`;
     }).join('')}</dl>
-    <p class="meta">培育人數依現有研究生與校友名錄去重計算，名錄未另標博士生。獲獎數依榮譽名錄的獎項與競賽名次統計。</p>
   </section>`;
 }
 export const views={
