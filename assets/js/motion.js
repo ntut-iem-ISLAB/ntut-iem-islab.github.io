@@ -5,7 +5,7 @@ export function mountMotion(main, menu) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const numberFormat = new Intl.NumberFormat('zh-TW');
   const revealTargets = [
-    '.lab-stats', '.research-directions > h2', '.section-intro', '.story-chapter',
+    '.lab-stats', '.research-directions > h2', '.section-intro', '.story-card',
     '.collab-flow', '.news-layout > section', '.project-overview > .grp',
     'main > h2', '.home-content > h2', '.home-content > .pf',
     '.grid > li', '.ph > button', 'main > .rows > li',
