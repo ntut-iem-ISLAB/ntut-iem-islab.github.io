@@ -4,63 +4,62 @@ export function researchStory() {
   return `<section class="research-directions" id="research-story" aria-labelledby="research-directions">
     <h2 id="research-directions" tabindex="-1">一個問題，怎麼走進實驗室？</h2>
     <p class="section-intro">從一次選購、一次排程調整，到一次設備異常。順著三個情境，看看我們怎麼把問題變成可以試驗的做法。</p>
-    <div class="story-nav" role="group" aria-label="前往研究情境">
-      ${RESEARCH_STORIES.map((scene, index) => `<button type="button" aria-controls="story-${index}"${index === 0 ? ' aria-current="location"' : ''}>${scene.section}</button>`).join('')}
-    </div>
-    <div class="story-chapters">
-      ${RESEARCH_STORIES.map((scene, index) => `<article class="story-chapter" id="story-${index}" aria-labelledby="story-chapter-${index}">
-        <div>
-          <p class="chapter-domain">${scene.section}</p>
-          <h3 id="story-chapter-${index}" tabindex="-1">${scene.title}</h3>
-        </div>
-        <div>
-          <p class="story-question">${scene.question}</p>
-          <p class="story-body">${scene.body}</p>
-          <a class="case-link" href="#coop?q=${encodeURIComponent(scene.query)}">${scene.caseLabel}</a>
-        </div>
-      </article>`).join('')}
+    <div class="story-card">
+      <div class="story-nav" role="tablist" aria-label="研究方向">
+        ${RESEARCH_STORIES.map((scene, index) => `<button type="button" role="tab" id="story-tab-${index}" aria-controls="story-${index}" aria-selected="${index === 0}" tabindex="${index === 0 ? 0 : -1}">${scene.section}</button>`).join('')}
+      </div>
+      <div class="story-panels">
+        ${RESEARCH_STORIES.map((scene, index) => `<article class="story-chapter" role="tabpanel" id="story-${index}" aria-labelledby="story-tab-${index}" tabindex="0"${index === 0 ? '' : ' hidden'}>
+          <h3>${scene.title}</h3>
+          <div>
+            <p class="story-question">${scene.question}</p>
+            <p class="story-body">${scene.body}</p>
+            <a class="case-link" href="#coop?q=${encodeURIComponent(scene.query)}">${scene.caseLabel}</a>
+          </div>
+        </article>`).join('')}
+      </div>
     </div>
   </section>`;
 }
 
 export function mountResearchStory(app) {
-  const chapters = [...app.querySelectorAll('.story-chapter')];
-  const buttons = [...app.querySelectorAll('.story-nav button')];
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const tablist = app.querySelector('.story-nav');
+  const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+  const panels = [...app.querySelectorAll('.story-chapter')];
   const listeners = new AbortController();
   const {signal} = listeners;
-  let frame = 0;
   let current = 0;
 
-  function setCurrent(index) {
-    if (current === index) return;
-    buttons[current].removeAttribute('aria-current');
-    buttons[index].setAttribute('aria-current', 'location');
+  function selectTab(index) {
+    if (index === current) return;
+    tabs[current].setAttribute('aria-selected', 'false');
+    tabs[current].tabIndex = -1;
+    panels[current].hidden = true;
+    tabs[index].setAttribute('aria-selected', 'true');
+    tabs[index].tabIndex = 0;
+    panels[index].hidden = false;
     current = index;
   }
 
-  function syncChapter() {
-    frame = 0;
-    const index = chapters.findLastIndex(chapter => chapter.getBoundingClientRect().top <= 150);
-    setCurrent(Math.max(0, index));
-  }
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectTab(index), {signal});
+  });
 
-  function scheduleSync() {
-    if (!frame) frame = requestAnimationFrame(syncChapter);
-  }
+  tablist.addEventListener('keydown', event => {
+    const index = tabs.indexOf(event.target);
+    if (index === -1) return;
+    let next;
+    switch (event.key) {
+      case 'ArrowLeft': next = (index - 1 + tabs.length) % tabs.length; break;
+      case 'ArrowRight': next = (index + 1) % tabs.length; break;
+      case 'Home': next = 0; break;
+      case 'End': next = tabs.length - 1; break;
+      default: return;
+    }
+    event.preventDefault();
+    selectTab(next);
+    tabs[next].focus({preventScroll: true});
+  }, {signal});
 
-  addEventListener('scroll', scheduleSync, {passive: true, signal});
-  addEventListener('resize', scheduleSync, {signal});
-  buttons.forEach((button, index) => button.addEventListener('click', () => {
-    const chapter = chapters[index];
-    setCurrent(index);
-    chapter.querySelector('h3').focus({preventScroll: true});
-    chapter.scrollIntoView({block: 'start', behavior: reduceMotion.matches ? 'instant' : 'smooth'});
-  }, {signal}));
-  syncChapter();
-
-  return () => {
-    listeners.abort();
-    cancelAnimationFrame(frame);
-  };
+  return () => listeners.abort();
 }
