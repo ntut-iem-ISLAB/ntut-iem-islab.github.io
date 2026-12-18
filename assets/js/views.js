@@ -13,7 +13,7 @@ const PROF=`<div class="pf"><img src="${PROFIMG}" width="260" height="260" alt="
 <h2>經歷</h2><ul class="exp">${EXP.map(([a,b])=>`<li><b>${e(a)}</b><span>${e(b)}</span></li>`).join('')}</ul>
 <p class="meta">官方簡介請見 <a href="https://iem.ntut.edu.tw/p/405-1081-121439,c3754.php?Lang=zh-tw">臺北科大工業工程與管理系專任師資</a></p>`;
 
-export const FOOT=`<div class="ft" id="contact"><div><hr><h2>CONTACT</h2><p>106 臺北市大安區忠孝東路三段1號<br>宏裕科技研究大樓 543室</p><p>Tel: (02) 2771-2171 #2341</p><p><a href="mailto:cycheng@ntut.edu.tw">E-Mail：cycheng@ntut.edu.tw</a></p>
+export const FOOT=`<div class="ft" id="contact"><div><hr><h2>CONTACT</h2><p>106 臺北市大安區忠孝東路三段1號<br>宏裕科技研究大樓 543室</p><p>Tel: (02) 2771-2171 #2375</p><p><a href="mailto:cycheng@ntut.edu.tw">E-Mail：cycheng@ntut.edu.tw</a></p>
 <div class="soc" aria-label="相關網站"><a href="https://www.facebook.com/cycheng0807" aria-label="Facebook"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#fff"/><path d="M26.5 38V26h4l.6-4.7h-4.6v-3c0-1.4.4-2.3 2.3-2.3h2.4v-4.2c-.4-.1-1.8-.2-3.5-.2-3.500 0-5.800 2.100-5.800 6v3.700h-4V26h4v12z" fill="#17325c"/></svg></a>
 <a class="ntut-logo-link" href="https://www.ntut.edu.tw/" aria-label="國立臺北科技大學官網"><img src="img/taipei-tech-logo.webp" alt="Taipei Tech" width="2008" height="1350"></a>
 <a href="https://iem.ntut.edu.tw/index.php" aria-label="IEM NTUT"><img data-f="c3cbc1_4ba2ae3c6a0043028811a13bbb43e2d2~mv2.png" referrerpolicy="no-referrer" src="${src('c3cbc1_4ba2ae3c6a0043028811a13bbb43e2d2~mv2.png')}" alt="IEM NTUT"></a></div></div>
@@ -152,6 +152,6 @@ life:()=>`<h1>實驗室生活<small>Our Life</small></h1>
   </div>`,
 contact:()=>'',
 join:()=>`<h1>加入我們<small>Join the lab</small></h1><p class="lead">想用資料解決服務或工廠問題，或把生成式 AI 做成可測試的工具？歡迎來信分享你想研究的情境和想動手做的事。</p>
-<dl class="kv"><div><dt>聯絡信箱</dt><dd><a href="mailto:cycheng@ntut.edu.tw?subject=${encodeURIComponent('想了解加入智慧型製造系統實驗室')}">cycheng@ntut.edu.tw</a></dd></div><div><dt>實驗室位置</dt><dd>106 臺北市大安區忠孝東路三段1號<br>宏裕科技研究大樓 543室</dd></div><div><dt>電話</dt><dd>(02) 2771-2171 #2341</dd></div><div><dt>所屬系所</dt><dd><a href="https://iem.ntut.edu.tw/index.php">國立臺北科技大學 工業工程與管理系</a></dd></div><div><dt>研究領域</dt><dd>先進規劃與排程｜大數據分析與應用｜產業營運模式分析｜精實管理｜生成式AI</dd></div></dl>
+<dl class="kv"><div><dt>聯絡信箱</dt><dd><a href="mailto:cycheng@ntut.edu.tw?subject=${encodeURIComponent('想了解加入智慧型製造系統實驗室')}">cycheng@ntut.edu.tw</a></dd></div><div><dt>實驗室位置</dt><dd>106 臺北市大安區忠孝東路三段1號<br>宏裕科技研究大樓 543室</dd></div><div><dt>電話</dt><dd>(02) 2771-2171 #2375</dd></div><div><dt>所屬系所</dt><dd><a href="https://iem.ntut.edu.tw/index.php">國立臺北科技大學 工業工程與管理系</a></dd></div><div><dt>研究領域</dt><dd>先進規劃與排程｜大數據分析與應用｜產業營運模式分析｜精實管理｜生成式AI</dd></div></dl>
 <h2>來信時可以附上</h2><ul class="rows"><li><span class="k">自我介紹</span><div>就讀學校與科系、年級。</div></li><li><span class="k">學習背景</span><div>修過的相關課程或做過的專題，成績單若方便也可附上。</div></li><li><span class="k">研究興趣</span><div>對哪個研究領域或哪一筆計畫有興趣，想了解什麼。</div></li></ul>
 <h2>來信前可以先看</h2><ul class="rows"><li><span class="k"><a href="#coop">產學計畫</a></span><div>實驗室做過的計畫與合作單位。</div></li><li><span class="k"><a href="#pubs">研究著作</a></span><div>發表過的論文。</div></li><li><span class="k"><a href="#team">團隊成員</a></span><div>目前與畢業的學長姐。</div></li></ul>`};
