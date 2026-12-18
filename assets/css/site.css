@@ -181,11 +181,23 @@ footer :focus-visible{outline:2px solid #fff;outline-offset:3px}
 .research-directions { padding-top: clamp(26px, 4vw, 56px); scroll-margin-top: 112px; }
 .research-directions h2, .collab-flow h2 { border: 0; padding: 0; margin: 0 0 .5em; }
 .section-intro { color: var(--steel); max-width: 44em; margin: 0 0 14px; }
-.story-nav { display: flex; flex-wrap: wrap; gap: 0 clamp(16px, 3vw, 34px); }
+.story-card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #f9fbf8;
+}
+.story-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
+  background: #eef3ee;
+}
 .story-nav button {
+  min-height: 44px;
   border: 0;
   border-bottom: 2px solid transparent;
-  padding: 7px 1px;
+  padding: 8px 6px;
   background: none;
   color: var(--steel);
   font: inherit;
@@ -193,22 +205,28 @@ footer :focus-visible{outline:2px solid #fff;outline-offset:3px}
   font-weight: 700;
   cursor: pointer;
 }
-.story-nav button:hover, .story-nav button[aria-current="location"] {
+.story-nav button:hover { color: var(--acc); background: #e5efe9; }
+.story-nav button[aria-selected="true"] {
   border-bottom-color: var(--acc);
+  background: #f9fbf8;
   color: var(--acc);
 }
+.story-nav button:focus-visible, .story-chapter:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: -3px;
+}
+.story-panels { display: grid; }
 .story-chapter {
+  grid-area: 1 / 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-  gap: 10px clamp(24px, 5vw, 70px);
-  padding-block: clamp(19px, 3vw, 36px);
-  border-top: 1px solid var(--line);
-  scroll-margin-top: 112px;
+  align-content: start;
+  gap: 10px clamp(20px, 4vw, 54px);
+  padding: clamp(16px, 2.5vw, 31px);
 }
-.story-chapter:last-child { border-bottom: 1px solid var(--line); }
-.story-chapter h3 { margin: 0; font-size: clamp(1.35rem, 2.3vw, 1.95rem); line-height: 1.35; }
-.story-chapter h3:focus-visible { outline-offset: 4px; }
-.chapter-domain { margin: 0 0 5px; color: var(--acc); font-size: .8rem; font-weight: 700; }
+/* The longest panel sets the shared height so changing tabs doesn't move the page. */
+.story-chapter[hidden] { display: grid; visibility: hidden; }
+.story-chapter h3 { margin: 0; font-size: clamp(1.25rem, 2.2vw, 1.85rem); line-height: 1.35; }
 .story-question { margin: 0 0 4px; color: var(--ink); font-weight: 700; }
 .story-body { margin: 0 0 8px; }
 .case-link { color: var(--acc); font-size: .88rem; font-weight: 700; text-decoration-color: currentColor; }
