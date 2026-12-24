@@ -1,17 +1,18 @@
 import {PR, period, isActive} from '../../data/projects.js';
 import {PUB} from '../../data/publications.js';
-import {HON, TEAM, EXP} from '../../data/people.js';
+import {HON, TEAM, EDU, EXP} from '../../data/people.js';
 import {LAB} from '../../data/lab.js';
 import {HERO_EXAMPLES} from '../../data/research.js';
 import {e, letters, phrases} from './dom.js';
 import {link, photo} from './site.js';
 import {zoomable} from './media.js';
 import {facebookTimeline} from './facebook.js';
-import {projectFilters, publicationFilters} from './archives.js';
+import {projectCount, projectFilters, projectList, publicationCount, publicationFilters, publicationList} from './archives.js';
 import {researchStory} from './research.js';
 import {motionToggle} from './stage.js';
 
-const FIELDS = ['生成式AI', '先進規劃與排程', '大數據分析與應用', '產業營運模式分析', '精實管理'];
+export const FIELDS = ['生成式AI', '先進規劃與排程', '大數據分析與應用', '產業營運模式分析', '精實管理'];
+const firstYear = PR.reduce((first, p) => (p.year < first ? p.year : first), '9999');
 const memberCount = TEAM.reduce((sum, cohort) => sum + cohort.members.length, 0);
 
 const portrait = (loading = '') => `<img src="${photo('professor.png')}" width="260" height="260" alt="鄭辰仰教授"${loading}>`;
@@ -30,6 +31,7 @@ export const footer = () => `<div class="wrap foot">
     <a href="${LAB.departmentUrl}"><img class="logo-department" src="${photo('c3cbc1_4ba2ae3c6a0043028811a13bbb43e2d2_mv2.png')}" alt="工業工程與管理系" width="850" height="850"></a>
     <a class="logo-facebook" href="${LAB.facebook}" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.3-1.5 1.6-1.5h1.6V3.6c-.3 0-1.2-.1-2.3-.1-2.4 0-4 1.4-4 4.1v2.3H7.6V13h2.7v8z"/></svg></a>
   </div>
+  ${LAB.oldSite ? `<p class="foot-note">這裡是實驗室的官方網站。舊網站 ${LAB.oldSite} 已停止更新，聯絡資訊請以本站為準。</p>` : ''}
 </div>`;
 
 const recent = group => {
@@ -130,7 +132,7 @@ const professor = () => `<div class="profile">
   <div class="wrap split">
     <h2>學術背景</h2>
     ${facts([
-      ['學歷', '美國賓州州立大學 工業工程系 博士'],
+      ['學歷', EDU.map(([place, degree]) => `${e(place)} ${e(degree)}`).join('<br>')],
       ['研究專長', FIELDS.join('、')],
       ['授課領域', '製造程序、工廠實習、自動化生產系統、企業電子化、電腦整合與彈性製造、工程圖學']
     ])}
@@ -141,18 +143,18 @@ const professor = () => `<div class="profile">
   </div>
   <p class="wrap note">官方簡介請見<a href="${LAB.professorUrl}">臺北科大工業工程與管理系專任師資</a>。</p>`;
 
-const projects = () => `${pageTitle('產學計畫', 'Industry–University Cooperative Projects')}
+const projects = () => `${pageTitle('產學計畫', 'Industry–University Cooperative Projects', `${firstYear} 年起執行的 ${PR.length} 項國科會、產學與教育部計畫，合作單位包含友達光電、工研院、錩新科技等。`)}
   <div class="archive wrap">
     ${projectFilters()}
-    <p class="count" id="count" role="status"></p>
-    <div id="pl"></div>
+    <p class="count" id="count" role="status">${projectCount()}</p>
+    <div id="pl">${projectList()}</div>
   </div>`;
 
-const publications = () => `${pageTitle('研究著作', 'Journal papers, book chapters and conference papers')}
+const publications = () => `${pageTitle('研究著作', 'Journal papers, book chapters and conference papers', `鄭辰仰教授與實驗室成員發表的 ${PUB.length} 篇期刊論文、專書與研討會論文。`)}
   <div class="archive wrap">
     ${publicationFilters()}
-    <p class="count" id="count" role="status"></p>
-    <div id="pb"></div>
+    <p class="count" id="count" role="status">${publicationCount()}</p>
+    <div id="pb">${publicationList()}</div>
   </div>`;
 
 function team() {

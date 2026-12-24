@@ -11,15 +11,17 @@ export const letters = (...lines) => {
 };
 
 /* 中文與英文、數字之間自動補半形空白。著作清單（#pb）保留原始引用格式。 */
+export const spaced = text => text
+  .replace(/([\u4e00-\u9fff])([A-Za-z0-9])/g, '$1 $2')
+  .replace(/([A-Za-z0-9])([\u4e00-\u9fff])/g, '$1 $2');
+
 export function autoSpace(...roots) {
   for (const root of roots) {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     while (walker.nextNode()) {
       const node = walker.currentNode;
       if (node.parentElement.closest('#pb, script, style')) continue;
-      const text = node.nodeValue
-        .replace(/([\u4e00-\u9fff])([A-Za-z0-9])/g, '$1 $2')
-        .replace(/([A-Za-z0-9])([\u4e00-\u9fff])/g, '$1 $2');
+      const text = spaced(node.nodeValue);
       if (text !== node.nodeValue) node.nodeValue = text;
     }
   }

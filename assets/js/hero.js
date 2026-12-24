@@ -46,7 +46,13 @@ export async function mountHero(app) {
   };
   // 手機版的 3D 放在標題和問句中間，位置跟著那個空格走
   const stage = section.querySelector('.hero-stage');
-  new ResizeObserver(() => section.style.setProperty('--stage', stage.offsetTop + 'px')).observe(section);
+  // 桌機的 3D 從左側文字的右邊開始
+  const copy = section.querySelector('.prompt');
+  const left = () => (copy.getBoundingClientRect().right + 28) / section.clientWidth;
+  new ResizeObserver(() => {
+    section.style.setProperty('--stage', stage.offsetTop + 'px');
+    section.style.setProperty('--left', (left() * 100).toFixed(1) + '%');
+  }).observe(section);
   if (navigator.connection?.saveData) return still();
 
   let hero;
@@ -63,7 +69,7 @@ export async function mountHero(app) {
   let density = Math.min(devicePixelRatio || 1, small ? 1.5 : 1.75);
   let slow = 0;
   let frames = 0;
-  hero.resize(density);
+  hero.resize(density, left());
   const scene = addScene(section, (time, step) => {
     hero.render(time, step);
     prompt(director.locate(time));
@@ -74,7 +80,7 @@ export async function mountHero(app) {
     if (slow / frames > 1 / 36) {
       density = Math.max(density * .72, .75);
       if (density < 1.1) hero.lighten();
-      hero.resize(density);
+      hero.resize(density, left());
       hero.render(time);
     }
     slow = frames = 0;
@@ -82,7 +88,7 @@ export async function mountHero(app) {
   canvas.classList.add('is-ready');
 
   new ResizeObserver(() => {
-    hero.resize(density);
+    hero.resize(density, left());
     scene.redraw();
   }).observe(canvas);
   section.addEventListener('click', event => {

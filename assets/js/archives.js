@@ -30,6 +30,9 @@ function yearChart(id, label, values, unit) {
   </fieldset>`;
 }
 
+const byStart = direction => (a, b) => direction * a.start.localeCompare(b.start);
+const byYear = direction => (a, b) => direction * a.y.localeCompare(b.y);
+
 export const projectFilters = () => `<div class="filters">
   <div class="filter-tools">
     <label>搜尋計畫<input id="q" type="search" placeholder="輸入計畫名稱、合作單位或年份"></label>
@@ -58,23 +61,24 @@ function groupBy(items, key) {
   return [...groups];
 }
 
-function renderProjects() {
-  const q = keyword(document.getElementById('q').value);
-  const group = chosen('fg');
-  const type = document.getElementById('ft').value;
-  const direction = document.getElementById('so').value === 'a' ? 1 : -1;
-  const matching = PR
-    .filter(p => (!group || p.group === group) && (!type || p.type === type)
-      && (!q || keyword([p.title, p.partner, p.type, period(p), p.keywords].join(' ')).includes(q)))
-    .sort((a, b) => direction * a.start.localeCompare(b.start));
-  document.getElementById('count').textContent = `顯示 ${matching.length} 項，共 ${PR.length} 項`;
-  document.getElementById('pl').innerHTML = groupBy(matching, 'year').map(([year, projects]) => `<section class="year-group" aria-labelledby="y${year}">
+export const projectCount = (items = PR) => `顯示 ${items.length} 項，共 ${PR.length} 項`;
+export const projectList = (items = PR, direction = -1) => groupBy([...items].sort(byStart(direction)), 'year').map(([year, projects]) => `<section class="year-group" aria-labelledby="y${year}">
     <h2 id="y${year}">${year}</h2>
     <ul>${projects.map(p => `<li>
       <h3>${e(p.title)}</h3>
       <p>${isActive(p) ? '<em class="active-tag">進行中</em>' : ''}<span>${e(period(p))}</span><span>${e(p.type)}</span>${p.partner ? `<span>${e(p.partner)}</span>` : ''}</p>
     </li>`).join('')}</ul>
   </section>`).join('') || nothing;
+
+function renderProjects() {
+  const q = keyword(document.getElementById('q').value);
+  const group = chosen('fg');
+  const type = document.getElementById('ft').value;
+  const direction = document.getElementById('so').value === 'a' ? 1 : -1;
+  const matching = PR.filter(p => (!group || p.group === group) && (!type || p.type === type)
+    && (!q || keyword([p.title, p.partner, p.type, period(p), p.keywords].join(' ')).includes(q)));
+  document.getElementById('count').textContent = projectCount(matching);
+  document.getElementById('pl').innerHTML = projectList(matching, direction);
   autoSpace(document.getElementById('pl'));
 }
 
@@ -88,16 +92,8 @@ function citation(text) {
 }
 const highlight = authors => e(authors).replace(/Chen-Yang Cheng\*?|鄭辰仰/g, '<b>$&</b>');
 
-function renderPublications() {
-  const q = keyword(document.getElementById('q').value);
-  const kind = chosen('pk');
-  const year = chosen('py');
-  const direction = document.getElementById('so').value === 'a' ? 1 : -1;
-  const matching = PUB
-    .filter(p => (!kind || p.k === kind) && (!year || p.y === year) && (!q || keyword(p.t).includes(q)))
-    .sort((a, b) => direction * a.y.localeCompare(b.y));
-  document.getElementById('count').textContent = `顯示 ${matching.length} 篇，共 ${PUB.length} 篇`;
-  document.getElementById('pb').innerHTML = groupBy(matching, 'y').map(([y, items]) => `<section class="year-group" aria-labelledby="y${y}">
+export const publicationCount = (items = PUB) => `顯示 ${items.length} 篇，共 ${PUB.length} 篇`;
+export const publicationList = (items = PUB, direction = -1) => groupBy([...items].sort(byYear(direction)), 'y').map(([y, items]) => `<section class="year-group" aria-labelledby="y${y}">
     <h2 id="y${y}">${y}</h2>
     <ul>${items.map(p => {
       const {title, authors, venue} = citation(p.t);
@@ -108,6 +104,15 @@ function renderPublications() {
       </li>`;
     }).join('')}</ul>
   </section>`).join('') || nothing;
+
+function renderPublications() {
+  const q = keyword(document.getElementById('q').value);
+  const kind = chosen('pk');
+  const year = chosen('py');
+  const direction = document.getElementById('so').value === 'a' ? 1 : -1;
+  const matching = PUB.filter(p => (!kind || p.k === kind) && (!year || p.y === year) && (!q || keyword(p.t).includes(q)));
+  document.getElementById('count').textContent = publicationCount(matching);
+  document.getElementById('pb').innerHTML = publicationList(matching, direction);
 }
 
 export function mountArchive(app, page, params) {
@@ -148,7 +153,7 @@ export function mountArchive(app, page, params) {
       search.focus();
     }
   });
-  render();
+  if (search.value || preset) render();
   const bars = filters.querySelector('.year-bars');
   if (bars) bars.scrollLeft = bars.scrollWidth;
 }
