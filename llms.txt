@@ -1,15 +1,20 @@
-# 國立臺北科技大學 工業工程與管理系 - 智慧系統實驗室 (ISLab by 鄭辰仰教授)
-> National Taipei University of Technology (NTUT), Department of Industrial Engineering and Management - Intelligent Systems Laboratory (ISLab).
+# 智慧型製造系統實驗室（ISLab，鄭辰仰教授）
+> Intelligent Systems Laboratory (ISLab), Department of Industrial Engineering and Management, National Taipei University of Technology (NTUT / Taipei Tech).
 
 ## 實驗室簡介
-本實驗室隸屬於國立臺北科技大學工業工程與管理系，由鄭辰仰教授指導，致力於智慧製造、人工智慧資訊應用、生產排程與系統最佳化、數位轉型等領域之學術研究與產學合作。
+本實驗室隸屬於國立臺北科技大學工業工程與管理系，由鄭辰仰教授指導，致力於智慧製造、人工智慧資訊應用、生產排程與系統最佳化、數位轉型等領域之學術研究與產學合作。目前的研究重心是生成式 AI 的產業應用，機械手臂、數位雙生與排程的研究也持續進行。
 
 ## 網站導覽
-- [首頁](https://ntut-iem-islab.github.io/): 實驗室簡介與近期動態
-- [研究方向](https://ntut-iem-islab.github.io/#home?section=story): 日常服務、智慧製造與生成式 AI 的研究情境
-- [指導教授](https://ntut-iem-islab.github.io/#prof): 鄭辰仰教授簡介與榮譽事蹟
-- [產學計畫](https://ntut-iem-islab.github.io/#coop): 國科會與產學合作計畫
-- [研究著作](https://ntut-iem-islab.github.io/#pubs): 期刊論文、專書與研討會論文
-- [團隊成員](https://ntut-iem-islab.github.io/#team): 歷屆實驗室成員
-- [實驗室生活](https://ntut-iem-islab.github.io/#life): 相簿與 Facebook 近期動態
-- [加入我們](https://ntut-iem-islab.github.io/#join): 聯絡方式及研究方向
+- [首頁](https://ntut-iem-islab.github.io/): 實驗室簡介、研究方向與近期動態
+- [研究故事](https://ntut-iem-islab.github.io/#research): 日常服務、智慧製造與生成式 AI 的研究情境
+- [指導教授](https://ntut-iem-islab.github.io/professor/): 鄭辰仰教授簡介與榮譽事蹟
+- [產學計畫](https://ntut-iem-islab.github.io/projects/): 國科會、產學與教育部計畫
+- [研究著作](https://ntut-iem-islab.github.io/publications/): 期刊論文、專書與研討會論文
+- [團隊成員](https://ntut-iem-islab.github.io/team/): 歷屆實驗室成員
+- [實驗室生活](https://ntut-iem-islab.github.io/life/): Facebook 近期動態
+- [加入我們](https://ntut-iem-islab.github.io/join/): 聯絡方式及研究方向
+
+## 原始資料
+- [計畫清單](https://ntut-iem-islab.github.io/data/projects.js)
+- [著作清單](https://ntut-iem-islab.github.io/data/publications.js)
+- [成員、經歷與榮譽](https://ntut-iem-islab.github.io/data/people.js)

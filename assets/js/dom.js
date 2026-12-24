@@ -1,6 +1,26 @@
-export const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ENTITIES = {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'};
+export const e = text => String(text).replace(/[&<>"]/g, char => ENTITIES[char]);
 
-/* 中文與英文、數字之間自動補半形空白（研究著作清單不動，以保留原始引用格式） */
-export function autoSpace(app, foot){const re1=/([\u4e00-\u9fff])([A-Za-z0-9])/g,re2=/([A-Za-z0-9])([\u4e00-\u9fff])/g;
-[document.querySelector('header'),app,foot].forEach(r=>{const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);const L=[];while(w.nextNode())L.push(w.currentNode);
-L.forEach(n=>{if(n.parentElement.closest('#pb,script,style'))return;const t=n.nodeValue.replace(re1,'$1 $2').replace(re2,'$1 $2');if(t!==n.nodeValue)n.nodeValue=t})})}
+/* 標題只在逗號、問號後面或「|」的位置換行，避免把詞拆開。 */
+export const phrases = text => e(text).split(/(?<=[，？])|\|/).map(part => `<span class="phrase">${part}</span>`).join('');
+
+/* 大標題逐字進場。報讀軟體讀到的是完整文字。 */
+export const letters = (...lines) => {
+  let order = 0;
+  return `<span class="sr-only">${e(lines.join(''))}</span><span class="letters" aria-hidden="true">${lines.map(line => `<span>${[...line].map(char => `<i style="--i:${order++}">${e(char)}</i>`).join('')}</span>`).join('')}</span>`;
+};
+
+/* 中文與英文、數字之間自動補半形空白。著作清單（#pb）保留原始引用格式。 */
+export function autoSpace(...roots) {
+  for (const root of roots) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (node.parentElement.closest('#pb, script, style')) continue;
+      const text = node.nodeValue
+        .replace(/([\u4e00-\u9fff])([A-Za-z0-9])/g, '$1 $2')
+        .replace(/([A-Za-z0-9])([\u4e00-\u9fff])/g, '$1 $2');
+      if (text !== node.nodeValue) node.nodeValue = text;
+    }
+  }
+}
