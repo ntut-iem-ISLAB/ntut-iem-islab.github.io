@@ -8,6 +8,8 @@ export const LAB = {
   tel: '(02) 2771-2171 #2375',
   email: 'cycheng@ntut.edu.tw',
   facebook: 'https://www.facebook.com/cycheng0807',
+  // 舊網站的網址，會在頁尾註明已停止更新。舊站關閉後，把這一行改成空字串 ''。
+  oldSite: 'cuc174.wixsite.com/cycheng',
   school: 'https://www.ntut.edu.tw/',
   departmentUrl: 'https://iem.ntut.edu.tw/index.php',
   professorUrl: 'https://iem.ntut.edu.tw/p/405-1081-121439,c3754.php?Lang=zh-tw'

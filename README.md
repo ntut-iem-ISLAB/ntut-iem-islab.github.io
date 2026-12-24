@@ -1,18 +1,19 @@
 # 智慧型製造系統實驗室網站
 
-國立臺北科技大學工業工程與管理系 ISLab 的網站，正式網址是 [ntut-iem-islab.github.io](https://ntut-iem-islab.github.io/)。使用 HTML、CSS 和原生 JavaScript 模組，不用安裝套件，也不用執行建置指令。
+國立臺北科技大學工業工程與管理系 ISLab 的網站，正式網址是 [ntut-iem-islab.github.io](https://ntut-iem-islab.github.io/)。使用 HTML、CSS 和原生 JavaScript 模組，不用安裝套件。
 
 ## 更新內容
 
-平常只需要改 `data/` 裡的檔案，存檔推到 `main` 就會自動發布。
+平常只需要改 `data/` 裡的檔案，存檔推到 `main` 就會自動發布。大約一分鐘後，GitHub 會再把最新內容寫進各分頁的 HTML，讓搜尋引擎和 AI 讀得到，並留下一筆「自動更新網頁內容」的紀錄。下次在電腦上修改前，記得先執行 `git pull`。
 
 | 要改什麼 | 檔案 |
 | --- | --- |
 | 計畫 | `data/projects.js` |
 | 期刊論文、專書、研討會論文 | `data/publications.js` |
-| 成員、教授經歷、榮譽事蹟 | `data/people.js` |
+| 成員、教授學經歷、榮譽事蹟 | `data/people.js` |
 | 首頁主視覺的問句、研究故事 | `data/research.js` |
-| 電話、地址、信箱、Facebook | `data/lab.js` |
+| 電話、地址、信箱、Facebook、舊網站說明 | `data/lab.js` |
+| 主選單名稱、搜尋結果的標題與描述 | `data/pages.js` |
 
 成員照片放在 `img/`。每個檔案最上面有格式說明。實驗室生活直接顯示 Facebook 專頁，不用另外更新。
 
@@ -50,11 +51,24 @@ py -m http.server 8000
 
 macOS 或 Linux 改用 `python3 -m http.server 8000`。
 
+## 給搜尋引擎和 AI 的內容
+
+七個 `index.html`、`sitemap.xml` 和 `llms.txt` 都由 `tools/build-pages.mjs` 產生，不要手動修改，下次更新時會被蓋掉。
+
+推到 `main` 之後，`.github/workflows/build-pages.yml` 會自動執行。可以在 GitHub 的 Actions 分頁看結果，也可以在那裡按「Run workflow」重跑一次。想先在電腦上產生的話，安裝 [Node.js](https://nodejs.org/) 22 以上的版本，再執行：
+
+```powershell
+node tools/build-pages.mjs
+```
+
+自動更新失敗時，訪客看到的內容仍然是最新的，只有搜尋引擎和 AI 會暫時讀到前一版。
+
 ## 檔案結構
 
 | 位置 | 用途 |
 | --- | --- |
-| `index.html`、`professor/`、`projects/`、`publications/`、`team/`、`life/`、`join/` | 各分頁的外殼：標題、描述、分享預覽、主選單 |
+| `index.html`、`professor/`、`projects/`、`publications/`、`team/`、`life/`、`join/` | 各分頁，由 `tools/build-pages.mjs` 產生 |
+| `tools/build-pages.mjs` | 產生各分頁、網站地圖、`llms.txt` 和結構化資料 |
 | `assets/js/views.js` | 各分頁的文案與版型 |
 | `assets/js/hero-scene.js`、`scene-charger.js`、`scene-papers.js`、`scene-arm.js` | 首頁 3D 主視覺：粒子依序生成充電樁、論文、機械手臂 |
 | `assets/js/scene-kit.js` | 3D 場景共用的材質和形狀 |
@@ -65,7 +79,6 @@ macOS 或 Linux 改用 `python3 -m http.server 8000`。
 | `assets/css/site.css` | 樣式，顏色集中在檔案最上面 |
 | `img/share.jpg` | 貼到 LINE、Facebook 時的預覽圖 |
 
-- 主選單寫在七個 `index.html` 裡，改選單項目時要一起改。
 - 舊網址（例如 `#coop`、`#pubs?q=…`）會自動轉到新的分頁。
 - 首頁可以按「暫停動畫」。訪客的電腦如果設定了減少動態效果，網站會先停在靜止畫面，按「播放動畫」才會動。
 - 不支援 3D 的瀏覽器會改顯示 `img/hero-scene.webp`。

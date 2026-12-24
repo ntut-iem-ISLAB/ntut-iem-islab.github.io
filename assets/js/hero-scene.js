@@ -242,8 +242,10 @@ export function createHeroScene(canvas, {count = 15000} = {}) {
   let width = 0;
   let height = 0;
   let wide = true;
+  let room = .56; // 右側可以放 3D 的寬度比例
 
-  function resize(density) {
+  /* left 是左側文字佔到畫面的幾成，3D 只用剩下的空間 */
+  function resize(density, left = .44) {
     width = canvas.clientWidth;
     height = canvas.clientHeight;
     if (!width || !height) return;
@@ -251,8 +253,9 @@ export function createHeroScene(canvas, {count = 15000} = {}) {
     renderer.setPixelRatio(density);
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
-    // 桌機把主角放在右側，左邊留給標題
-    if (wide) camera.setViewOffset(width, height, -width * .22, 0, width, height);
+    room = 1 - Math.min(Math.max(left, .44), .7);
+    // 桌機把主角放在右側空間的正中央，左邊留給標題
+    if (wide) camera.setViewOffset(width, height, -width * (.5 - room / 2), 0, width, height);
     else camera.clearViewOffset();
     camera.updateProjectionMatrix();
     const unit = height * density;
@@ -275,7 +278,7 @@ export function createHeroScene(canvas, {count = 15000} = {}) {
     // 攝影機在雜訊階段悄悄換到下一場的距離
     const before = ACTS[wrap(index - 1, ACTS.length)];
     const settle = ramp(local, 0, 2.2);
-    const far = Math.max(mix(before.reach, reach, settle) * 2 / ((wide ? .56 : .98) * .536 * camera.aspect), 7.4);
+    const far = Math.max(mix(before.reach, reach, settle) * 2 / ((wide ? room : .98) * .536 * camera.aspect), 7.4);
     const orbit = .5 + Math.sin(t * .16) * .13 + pointer.x * .22;
     camera.position.set(Math.sin(orbit) * far, 3.3 - pointer.y * .8 + Math.sin(t * .21) * .2, Math.cos(orbit) * far);
     camera.lookAt(look.set(0, mix(before.look, aim, settle), -.2));

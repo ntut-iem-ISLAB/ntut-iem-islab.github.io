@@ -1,20 +1,36 @@
 # 智慧型製造系統實驗室（ISLab，鄭辰仰教授）
-> Intelligent Systems Laboratory (ISLab), Department of Industrial Engineering and Management, National Taipei University of Technology (NTUT / Taipei Tech).
+> Intelligent Systems Laboratory (ISLab), led by Professor Chen-Yang Cheng, Department of Industrial Engineering and Management, National Taipei University of Technology (NTUT / Taipei Tech), Taiwan.
+
+這裡是實驗室的官方網站：https://ntut-iem-islab.github.io/
+舊網站 cuc174.wixsite.com/cycheng 已停止更新，上面的電話、研究室位置和成員資料都已過時，請以本站為準。
+本實驗室屬於工業工程與管理系，和臺北科大電機工程系的「智慧型系統實驗室」是不同單位。
 
 ## 實驗室簡介
-本實驗室隸屬於國立臺北科技大學工業工程與管理系，由鄭辰仰教授指導，致力於智慧製造、人工智慧資訊應用、生產排程與系統最佳化、數位轉型等領域之學術研究與產學合作。目前的研究重心是生成式 AI 的產業應用，機械手臂、數位雙生與排程的研究也持續進行。
+- 指導教授：鄭辰仰（Chen-Yang Cheng），教授兼管理學院產學副院長。學歷：美國賓州州立大學 工業工程系博士；私立東海大學 工業工程與經營資訊學系碩士、學士
+- 研究重心：生成式 AI 的產業應用；機械手臂、數位雙生與排程的研究也持續進行
+- 研究專長：生成式AI、先進規劃與排程、大數據分析與應用、產業營運模式分析、精實管理
+- 成果：44 項計畫、130 篇著作
+
+## 聯絡方式
+- 信箱：cycheng@ntut.edu.tw
+- 電話：(02) 2771-2171 #2375
+- 地址：106 臺北市大安區忠孝東路三段1號 宏裕科技研究大樓 543室
+- Facebook：https://www.facebook.com/cycheng0807
+
+## 進行中的計畫
+- 生成式 AI 強化智慧夾取與示範學習的工業組裝人機協作方法之研究（國科會專題研究計畫，2026/08/01 – 2029/07/31）
+- 充電樁維運RAG智慧客服與工單派工整合系統之研究（國科會產學計畫案，2026/06/01 – 2027/05/31）
 
 ## 網站導覽
-- [首頁](https://ntut-iem-islab.github.io/): 實驗室簡介、研究方向與近期動態
-- [研究故事](https://ntut-iem-islab.github.io/#research): 日常服務、智慧製造與生成式 AI 的研究情境
-- [指導教授](https://ntut-iem-islab.github.io/professor/): 鄭辰仰教授簡介與榮譽事蹟
-- [產學計畫](https://ntut-iem-islab.github.io/projects/): 國科會、產學與教育部計畫
-- [研究著作](https://ntut-iem-islab.github.io/publications/): 期刊論文、專書與研討會論文
-- [團隊成員](https://ntut-iem-islab.github.io/team/): 歷屆實驗室成員
-- [實驗室生活](https://ntut-iem-islab.github.io/life/): Facebook 近期動態
-- [加入我們](https://ntut-iem-islab.github.io/join/): 聯絡方式及研究方向
+- [首頁](https://ntut-iem-islab.github.io/): 國立臺北科技大學工業工程與管理系鄭辰仰教授（Chen-Yang Cheng）主持的實驗室，以生成式 AI 為主軸，研究維運客服、文獻閱讀、機械手臂夾取，以及數位雙生與排程，和產業合作把方法做成可用的系統。
+- [教授](https://ntut-iem-islab.github.io/professor/): 鄭辰仰教授，美國賓州州立大學工業工程博士，國立臺北科技大學工業工程與管理系教授兼管理學院產學副院長。學經歷、研究專長、授課領域與榮譽事蹟。
+- [產學計畫](https://ntut-iem-islab.github.io/projects/): 實驗室 2013 年起執行的國科會、產學與教育部計畫，附執行期間與合作單位，包含友達光電、工研院、錩新科技等，可依經費來源、類型與關鍵字搜尋。
+- [研究著作](https://ntut-iem-islab.github.io/publications/): 鄭辰仰教授與實驗室發表的期刊論文、專書與研討會論文，涵蓋生產排程、機械手臂組裝、數位雙生與生成式 AI，可依年份、類型與關鍵字搜尋，並附出版頁連結。
+- [成員](https://ntut-iem-islab.github.io/team/): 鄭辰仰教授指導的研究生與畢業校友，從 102 級至今。
+- [實驗室生活](https://ntut-iem-islab.github.io/life/): 實驗室的近況和活動照片，都在 Facebook 更新。
+- [加入我們](https://ntut-iem-islab.github.io/join/): 想加入鄭辰仰教授的實驗室？來信時可以附上的資料、聯絡信箱、電話與實驗室位置。
 
 ## 原始資料
 - [計畫清單](https://ntut-iem-islab.github.io/data/projects.js)
 - [著作清單](https://ntut-iem-islab.github.io/data/publications.js)
-- [成員、經歷與榮譽](https://ntut-iem-islab.github.io/data/people.js)
+- [成員、學經歷與榮譽](https://ntut-iem-islab.github.io/data/people.js)

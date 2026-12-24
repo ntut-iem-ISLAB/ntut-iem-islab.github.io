@@ -1,0 +1,30 @@
+# 資料或版型更新後，把最新內容寫進各分頁的 HTML，讓搜尋引擎和 AI 讀得到。
+name: 更新網頁內容
+on:
+  push:
+    branches: [main]
+    paths: ['data/**', 'assets/js/**', 'tools/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: build-pages
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/build-pages.mjs
+      - name: 有變動時存回網站並重新發布
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then echo '內容沒有變動'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -am '自動更新網頁內容'
+          git push
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
