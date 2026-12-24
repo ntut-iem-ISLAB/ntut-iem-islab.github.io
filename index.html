@@ -1,10 +1,38 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
-<title>智慧型製造系統實驗室 Intelligent Systems Laboratory</title>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>智慧型製造系統實驗室 ISLab｜臺北科技大學工業工程與管理系</title>
+<meta name="description" content="臺北科大工業工程與管理系鄭辰仰教授主持的實驗室，以生成式 AI 為主軸，研究維運客服、文獻閱讀、機械手臂夾取，以及數位雙生與排程，和產業合作把方法做成可用的系統。">
+<link rel="canonical" href="https://ntut-iem-islab.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="智慧型製造系統實驗室 ISLab">
+<meta property="og:title" content="智慧型製造系統實驗室 ISLab｜臺北科技大學工業工程與管理系">
+<meta property="og:description" content="臺北科大工業工程與管理系鄭辰仰教授主持的實驗室，以生成式 AI 為主軸，研究維運客服、文獻閱讀、機械手臂夾取，以及數位雙生與排程，和產業合作把方法做成可用的系統。">
+<meta property="og:url" content="https://ntut-iem-islab.github.io/">
+<meta property="og:image" content="https://ntut-iem-islab.github.io/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="智慧型製造系統實驗室生成式 AI 主視覺">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c1c35">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
 <link rel="stylesheet" href="assets/css/site.css">
-<link rel="canonical" href="https://ntut-iem-islab.github.io/" />
-
+<script>
+// 舊網址（#coop?q=… 這類）轉到新的分頁，已經分享出去的連結仍然有效。
+(function () {
+  var pages = {prof: 'professor/', coop: 'projects/', pubs: 'publications/', team: 'team/', life: 'life/', join: 'join/'};
+  var parts = location.hash.slice(1).split('?');
+  if (pages[parts[0]]) location.replace(pages[parts[0]] + (parts[1] ? '?' + parts[1] : ''));
+  else if (parts[1] === 'section=story') location.replace('#research');
+})();
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,9 +62,9 @@
         "@id": "https://ntut-iem-islab.github.io/#professor"
       },
       "knowsAbout": [
-        "智慧製造",
         "生成式AI",
         "LLM",
+        "智慧製造",
         "產學合作"
       ]
     },
@@ -58,16 +86,29 @@
   ]
 }
 </script>
-
-
-</head><body>
+</head>
+<body data-page="home">
 <a class="skip" href="#app">跳到主要內容</a>
-<header><div class="site-header"><div class="top"><a class="brand" href="#home"><b>智慧型製造系統實驗室</b><span>Intelligent Systems Laboratory</span></a><button id="mb" type="button" aria-expanded="false" aria-controls="nav" aria-label="選單">
-<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="menu-open" d="M4 6h16M4 12h16M4 18h16"/><path class="menu-close" d="m6 6 12 12M18 6 6 18"/></svg>
-</button></div>
-<nav id="nav" aria-label="主選單"></nav></div></header>
-<main id="app"></main>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="./">
+      <span><b>智慧型製造系統實驗室</b><small lang="en">Intelligent Systems Laboratory</small></span>
+    </a>
+    <button type="button" id="menu" aria-expanded="false" aria-controls="nav" aria-label="選單"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="open" d="M4 6h16M4 12h16M4 18h16"/><path class="close" d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <nav id="nav" aria-label="主選單">
+      <a href="./" aria-current="page">首頁<small lang="en">Home</small></a>
+      <a href="professor/">教授<small lang="en">Professor</small></a>
+      <a href="projects/">產學計畫<small lang="en">Projects</small></a>
+      <a href="publications/">研究著作<small lang="en">Publications</small></a>
+      <a href="team/">成員<small lang="en">Team</small></a>
+      <a href="life/">實驗室生活<small lang="en">Our Life</small></a>
+      <a href="join/">加入我們<small lang="en">Join Us</small></a>
+    </nav>
+  </div>
+</header>
+<main id="app" tabindex="-1"><noscript><div class="page-title wrap"><h1>智慧型製造系統實驗室</h1><p>臺北科大工業工程與管理系鄭辰仰教授主持的實驗室，以生成式 AI 為主軸，研究維運客服、文獻閱讀、機械手臂夾取，以及數位雙生與排程，和產業合作把方法做成可用的系統。請開啟瀏覽器的 JavaScript 來瀏覽完整內容，或來信 cycheng@ntut.edu.tw。</p></div></noscript></main>
 <footer id="foot"></footer>
-<dialog id="lb"><img id="lbi" alt=""><br><button type="button">關閉</button></dialog>
-<script type="module" src="assets/js/app.js"></script>
-</body></html>
+<dialog id="lightbox" aria-label="放大檢視"><img alt=""><button type="button" class="btn">關閉</button></dialog>
+<script type="module" src="assets/js/app.js" blocking="render"></script>
+</body>
+</html>

@@ -1,38 +1,73 @@
 # 智慧型製造系統實驗室網站
 
-國立臺北科技大學工業工程與管理系 ISLab 的 GitHub Pages 靜態網站，使用 HTML、CSS 與原生 JavaScript 模組。
+國立臺北科技大學工業工程與管理系 ISLab 的網站，正式網址是 [ntut-iem-islab.github.io](https://ntut-iem-islab.github.io/)。使用 HTML、CSS 和原生 JavaScript 模組，不用安裝套件，也不用執行建置指令。
 
-## 發布到 GitHub Pages
+## 更新內容
 
-1. 解壓縮後，將內容放在儲存庫的發布目錄。使用 `main` 分支根目錄發布時，請讓 `index.html`、`assets/`、`data/` 與 `img/` 位於同一層。
-2. 提交檔案到發布分支。若儲存庫尚未啟用 Pages，至 GitHub 的 **Settings → Pages → Build and deployment** 選擇 **Deploy from a branch**，再選 **main / (root)**。
-3. 部署完成後，開啟網站並確認導覽、照片及計畫／著作的篩選。
+平常只需要改 `data/` 裡的檔案，存檔推到 `main` 就會自動發布。
 
-專案已附 `.nojekyll`，不需安裝 npm 套件或執行建置指令。正式網址為 [ntut-iem-islab.github.io](https://ntut-iem-islab.github.io/)。
+| 要改什麼 | 檔案 |
+| --- | --- |
+| 計畫 | `data/projects.js` |
+| 期刊論文、專書、研討會論文 | `data/publications.js` |
+| 成員、教授經歷、榮譽事蹟 | `data/people.js` |
+| 首頁主視覺的問句、研究故事 | `data/research.js` |
+| 電話、地址、信箱、Facebook | `data/lab.js` |
+
+成員照片放在 `img/`。每個檔案最上面有格式說明。實驗室生活直接顯示 Facebook 專頁，不用另外更新。
+
+### 新增計畫
+
+在 `LIST` 最上面加一行：
+
+```
+科產|計畫名稱(合作單位)|2026-06-01~2027-05-31|搜尋關鍵字
+```
+
+最前面的代號決定計畫類型，對照表在同一個檔案。關鍵字可以省略。件數、「進行中」標示和首頁的近期計畫都會自動更新。
+
+### 新增著作
+
+在 `JOURNAL` 或 `CONFERENCE` 最上面加一行，行尾可以加上 DOI 連結：
+
+```
+Author A, Chen-Yang Cheng(鄭辰仰) (2026). Title of the paper. Journal Name. | https://doi.org/10.xxxx/xxxxx
+```
+
+年份圖表和篇數會自動更新。
+
+### 新增成員
+
+照片放進 `img/`，再到 `TEAM` 加上 `['姓名', '照片檔名']`。沒有照片時，檔名留空字串 `''`，網站會顯示姓氏。年級（碩一、碩二、畢業校友）依目前學年度自動計算。
 
 ## 在電腦上預覽
 
-在 `index.html` 所在資料夾執行下列指令，再開啟 [localhost:8000](http://localhost:8000/)。
+在 `index.html` 所在的資料夾執行下列指令，再開啟 [localhost:8000](http://localhost:8000/)。直接點開 HTML 檔不會顯示內容。
 
 ```powershell
 py -m http.server 8000
 ```
 
-macOS 或 Linux 可改用 `python3 -m http.server 8000`。瀏覽器需透過 HTTP 載入 JavaScript 模組。Google Fonts 與 Facebook 動態牆需要網路。
+macOS 或 Linux 改用 `python3 -m http.server 8000`。
 
-## 更新內容
+## 檔案結構
 
-| 內容 | 檔案 |
+| 位置 | 用途 |
 | --- | --- |
-| 計畫與分類 | `data/projects.js` |
-| 期刊論文、專書、研討會與出版紀錄連結 | `data/publications.js` |
-| 成員名單、教授經歷與榮譽 | `data/people.js` |
-| 相簿與照片對照 | `data/photos.js`、`img/` |
-| 首頁研究故事 | `data/research.js` |
-| 各分頁的文案與版型 | `assets/js/views.js` |
-| Facebook 粉絲專頁 | `assets/js/facebook.js` |
-| 樣式 | `assets/css/site.css` |
+| `index.html`、`professor/`、`projects/`、`publications/`、`team/`、`life/`、`join/` | 各分頁的外殼：標題、描述、分享預覽、主選單 |
+| `assets/js/views.js` | 各分頁的文案與版型 |
+| `assets/js/hero-scene.js`、`scene-charger.js`、`scene-papers.js`、`scene-arm.js` | 首頁 3D 主視覺：粒子依序生成充電樁、論文、機械手臂 |
+| `assets/js/scene-kit.js` | 3D 場景共用的材質和形狀 |
+| `assets/js/illustrations.js` | 三則研究故事的動畫 |
+| `assets/js/motion.js`、`assets/js/stage.js` | 進場動畫；動畫的播放與暫停 |
+| `assets/vendor/three.js` | 3D 引擎 three.js（MIT 授權），不要手動修改 |
+| `assets/js/archives.js` | 計畫與著作的搜尋、篩選、清單 |
+| `assets/css/site.css` | 樣式，顏色集中在檔案最上面 |
+| `img/share.jpg` | 貼到 LINE、Facebook 時的預覽圖 |
 
-新增成員時，請一起更新 `TEAM` 與照片順序 `PH`。網站會依原始名單順序配對照片，再將屆別按新到舊排序。新增相片可放進 `img/`，並在 `IMGS` 加入檔案對照。
-
-`index.html` 保留正式站的 Canonical 與 JSON-LD。根目錄的 `sitemap.xml`、`robots.txt` 和 Google 驗證檔供正式站使用。
+- 主選單寫在七個 `index.html` 裡，改選單項目時要一起改。
+- 舊網址（例如 `#coop`、`#pubs?q=…`）會自動轉到新的分頁。
+- 首頁可以按「暫停動畫」。訪客的電腦如果設定了減少動態效果，網站會先停在靜止畫面，按「播放動畫」才會動。
+- 不支援 3D 的瀏覽器會改顯示 `img/hero-scene.webp`。
+- 琥珀色只用在「進行中」和主要按鈕。
+- `robots.txt`、`sitemap.xml`、`llms.txt` 和 Google 驗證檔供搜尋引擎使用，請保留。`.nojekyll` 也要保留。

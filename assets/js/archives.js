@@ -1,97 +1,154 @@
-import {PR, fmt} from '../../data/projects.js';
-import {PUB, PUBLICATION_LINKS} from '../../data/publications.js';
+import {PR, GROUPS, period, isActive} from '../../data/projects.js';
+import {PUB} from '../../data/publications.js';
 import {autoSpace, e} from './dom.js';
 
-export function archivePills(id, label, allLabel, values, selected = '', years = false) {
-  const items = [...new Set(values.filter(Boolean))];
-  if (years) items.sort((a, b) => Number(b) - Number(a));
-  const active = items.includes(selected) ? selected : '';
-  return `<fieldset class="filter-group" id="${id}">
+const tally = values => values.reduce((counts, value) => counts.set(value, (counts.get(value) || 0) + 1), new Map());
+
+function pills(id, label, allLabel, values, order) {
+  const counts = tally(values);
+  const items = order || [...counts.keys()];
+  return `<fieldset class="filter" id="${id}">
     <legend>${label}</legend>
-    <div class="filter-pills${years ? ' filter-pills-year' : ''}">
-      ${['', ...items].map(value => `<button type="button" class="filter-pill" data-filter-value="${e(value)}" aria-pressed="${value === active}">${e(value || allLabel)}</button>`).join('')}
-    </div>
+    <div class="pills">${['', ...items].map(value => `<button type="button" class="pill" data-value="${e(value)}" aria-pressed="${!value}">${e(value || allLabel)}<small>${value ? counts.get(value) : values.length}</small></button>`).join('')}</div>
   </fieldset>`;
 }
 
-function archiveSelection(id) {
-  return document.getElementById(id).querySelector('[aria-pressed="true"]').dataset.filterValue;
+/* 每年的數量畫成長條，長條本身就是年份篩選按鈕。 */
+function yearChart(id, label, values, unit) {
+  const counts = tally(values);
+  const years = [...counts.keys()].map(Number);
+  const first = Math.min(...years);
+  const range = Array.from({length: Math.max(...years) - first + 1}, (_, i) => String(first + i));
+  const top = Math.max(...counts.values());
+  return `<fieldset class="filter year-chart" id="${id}">
+    <legend>${label}</legend>
+    <button type="button" class="pill" data-value="" aria-pressed="true">所有年份</button>
+    <div class="year-bars">${range.map(year => {
+      const count = counts.get(year) || 0;
+      return `<button type="button" class="year-bar" data-value="${year}" aria-pressed="false" aria-label="${year} 年，${count} ${unit}" style="--h:${(count / top).toFixed(3)};--i:${year - first}"${count ? '' : ' disabled'}><i>${count || ''}</i><b></b><span>${year}</span></button>`;
+    }).join('')}</div>
+  </fieldset>`;
 }
 
-function archiveKeyword(value) {
-  return value.normalize('NFKC').toLowerCase().replace(/\s+/g, '');
+export const projectFilters = () => `<div class="filters">
+  <div class="filter-tools">
+    <label>搜尋計畫<input id="q" type="search" placeholder="輸入計畫名稱、合作單位或年份"></label>
+    <label>計畫類型<select id="ft"><option value="">全部類型</option>${[...new Set(PR.map(p => p.type))].map(type => `<option>${e(type)}</option>`).join('')}</select></label>
+    <label>排序<select id="so"><option value="d">起始日：新到舊</option><option value="a">起始日：舊到新</option></select></label>
+  </div>
+  ${pills('fg', '經費來源', '全部', PR.map(p => p.group), GROUPS)}
+</div>`;
+
+export const publicationFilters = () => `<div class="filters">
+  ${yearChart('py', '發表年份', PUB.map(p => p.y), '篇')}
+  <div class="filter-tools">
+    <label>搜尋著作<input id="q" type="search" placeholder="輸入題目、作者或期刊"></label>
+    <label>排序<select id="so"><option value="d">年份：新到舊</option><option value="a">年份：舊到新</option></select></label>
+  </div>
+  ${pills('pk', '著作類型', '全部', PUB.map(p => p.k))}
+</div>`;
+
+const chosen = id => document.getElementById(id).querySelector('[aria-pressed="true"]').dataset.value;
+const keyword = text => text.normalize('NFKC').toLowerCase().replace(/\s+/g, '');
+const nothing = '<div class="empty"><p>沒有符合的項目。</p><button type="button" class="btn" data-reset>清除搜尋和篩選</button></div>';
+
+function groupBy(items, key) {
+  const groups = new Map();
+  for (const item of items) groups.set(item[key], [...(groups.get(item[key]) || []), item]);
+  return [...groups];
 }
 
-export function mountArchive(app, page, keyword) {
-  const [searchId, resultsId, render] = page === 'coop'
-    ? ['q', 'pl', renderCoop]
-    : ['pq', 'pb', renderPubs];
-  const filters = app.querySelector('.archive-filters');
-  const results = document.getElementById(resultsId);
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  document.getElementById(searchId).value = keyword;
-  let animation;
+function renderProjects() {
+  const q = keyword(document.getElementById('q').value);
+  const group = chosen('fg');
+  const type = document.getElementById('ft').value;
+  const direction = document.getElementById('so').value === 'a' ? 1 : -1;
+  const matching = PR
+    .filter(p => (!group || p.group === group) && (!type || p.type === type)
+      && (!q || keyword([p.title, p.partner, p.type, period(p), p.keywords].join(' ')).includes(q)))
+    .sort((a, b) => direction * a.start.localeCompare(b.start));
+  document.getElementById('count').textContent = `顯示 ${matching.length} 項，共 ${PR.length} 項`;
+  document.getElementById('pl').innerHTML = groupBy(matching, 'year').map(([year, projects]) => `<section class="year-group" aria-labelledby="y${year}">
+    <h2 id="y${year}">${year}</h2>
+    <ul>${projects.map(p => `<li>
+      <h3>${e(p.title)}</h3>
+      <p>${isActive(p) ? '<em class="active-tag">進行中</em>' : ''}<span>${e(period(p))}</span><span>${e(p.type)}</span>${p.partner ? `<span>${e(p.partner)}</span>` : ''}</p>
+    </li>`).join('')}</ul>
+  </section>`).join('') || nothing;
+  autoSpace(document.getElementById('pl'));
+}
 
-  function update() {
-    animation?.cancel();
-    render(app);
-    if (!reduced.matches && typeof results.animate === 'function') {
-      animation = results.animate(
-        [{opacity: .72, transform: 'scale(.99)'}, {opacity: 1, transform: 'none'}],
-        {duration: 210, easing: 'cubic-bezier(.22,.61,.36,1)'}
-      );
-    }
-  }
+/* 把引用格式拆成題目、作者、出處來排版；拆不開的就整行照原文顯示。 */
+function citation(text) {
+  let parts = /^((?:19|20)\d\d)\. (.+?)\. (.+)$/.exec(text);
+  if (parts) return {title: parts[2], authors: '', venue: parts[3]};
+  parts = /^(.*?)（((?:19|20)\d\d)[^）]*）。(.+?)。(.*)$/.exec(text)
+    || /^(.*?)\s*\(((?:19|20)\d\d)[^)]*\)\.?\s*(.+?)\s*\.\s+(.+)$/.exec(text);
+  return parts ? {title: parts[3], authors: parts[1], venue: parts[4]} : {title: text, authors: '', venue: ''};
+}
+const highlight = authors => e(authors).replace(/Chen-Yang Cheng\*?|鄭辰仰/g, '<b>$&</b>');
+
+function renderPublications() {
+  const q = keyword(document.getElementById('q').value);
+  const kind = chosen('pk');
+  const year = chosen('py');
+  const direction = document.getElementById('so').value === 'a' ? 1 : -1;
+  const matching = PUB
+    .filter(p => (!kind || p.k === kind) && (!year || p.y === year) && (!q || keyword(p.t).includes(q)))
+    .sort((a, b) => direction * a.y.localeCompare(b.y));
+  document.getElementById('count').textContent = `顯示 ${matching.length} 篇，共 ${PUB.length} 篇`;
+  document.getElementById('pb').innerHTML = groupBy(matching, 'y').map(([y, items]) => `<section class="year-group" aria-labelledby="y${y}">
+    <h2 id="y${y}">${y}</h2>
+    <ul>${items.map(p => {
+      const {title, authors, venue} = citation(p.t);
+      return `<li>
+        <h3>${p.url ? `<a href="${e(p.url)}" target="_blank" rel="noopener">${e(title)}</a>` : e(title)}</h3>
+        ${authors ? `<p class="authors">${highlight(authors)}</p>` : ''}
+        <p><span class="kind">${p.k}</span>${venue ? `<span>${e(venue)}</span>` : ''}</p>
+      </li>`;
+    }).join('')}</ul>
+  </section>`).join('') || nothing;
+}
+
+export function mountArchive(app, page, params) {
+  const render = page === 'projects' ? renderProjects : renderPublications;
+  const filters = app.querySelector('.filters');
+  const search = document.getElementById('q');
+  const press = button => {
+    button.closest('fieldset').querySelector('[aria-pressed="true"]').setAttribute('aria-pressed', 'false');
+    button.setAttribute('aria-pressed', 'true');
+  };
+  const reset = () => {
+    search.value = '';
+    for (const select of filters.querySelectorAll('select')) select.selectedIndex = 0;
+    for (const all of filters.querySelectorAll('[data-value=""]')) press(all);
+    render();
+  };
+
+  search.value = params.get('q') || '';
+  const group = params.get('group');
+  const preset = group && [...filters.querySelectorAll('#fg button')].find(button => button.dataset.value === group);
+  if (preset) press(preset);
 
   filters.addEventListener('input', event => {
-    if (!event.isComposing) update();
+    if (!event.isComposing) render();
   });
-  // Some IMEs end composition without sending a final input event.
-  filters.addEventListener('compositionend', update);
+  // 有些輸入法結束選字時不會再送出 input 事件。
+  filters.addEventListener('compositionend', () => render());
   filters.addEventListener('click', event => {
-    const pill = event.target.closest('.filter-pill');
-    if (!pill || pill.getAttribute('aria-pressed') === 'true') return;
-    pill.closest('fieldset').querySelector('[aria-pressed="true"]').setAttribute('aria-pressed', 'false');
-    pill.setAttribute('aria-pressed', 'true');
-    update();
+    const button = event.target.closest('[data-value]');
+    if (!button) return;
+    const again = button.getAttribute('aria-pressed') === 'true';
+    press(again ? button.closest('fieldset').querySelector('[data-value=""]') : button);
+    render();
   });
-  render(app);
+  app.addEventListener('click', event => {
+    if (event.target.closest('[data-reset]')) {
+      reset();
+      search.focus();
+    }
+  });
+  render();
+  const bars = filters.querySelector('.year-bars');
+  if (bars) bars.scrollLeft = bars.scrollWidth;
 }
-
-function renderCoop(app){
-  const ft = document.getElementById('ft');
-  const so = document.getElementById('so');
-  const cnt = document.getElementById('cnt');
-  const pl = document.getElementById('pl');
-  const q=archiveKeyword(document.getElementById('q').value);
-  const g=archiveSelection('fg'),t=ft.value,y=archiveSelection('fy'),ascending=so.value==='a';
-  const matching=PR.filter(p=>(!g||p.g===g)&&(!t||p.type===t)&&(!y||p.year===y)&&(!q||archiveKeyword(p.title+p.type+p.period).includes(q)));
-  matching.sort((a,b)=>(ascending?1:-1)*a.period.localeCompare(b.period));
-
-  const years=new Map();
-  for(const project of matching){
-    if(!years.has(project.year))years.set(project.year,[]);
-    years.get(project.year).push(project);
-  }
-  cnt.textContent=`顯示 ${matching.length} / ${PR.length}`;
-  pl.innerHTML=[...years].map(([year,projects],i)=>{
-    const items=projects.map(project=>{
-      const kind=project.type==='國科會專題研究計畫'?'research':project.g==='教育部與校內'?'education':'industry';
-      return `<li><span class="timeline-project-icon" data-kind="${kind}" aria-hidden="true"></span><div><span class="timeline-project-title">${e(project.title)}</span><span class="timeline-meta"><span>${e(project.type)}</span><span>${fmt(project)}</span></span></div></li>`;
-    }).join('');
-    const expanded=Boolean(q||t||y)||i<2;
-    return `<details class="timeline-year"${expanded?' open':''}><summary><strong class="timeline-year-label">${year}</strong><small>${projects.length} 項計畫</small></summary><ul class="timeline-entries">${items}</ul></details>`;
-  }).join('')||'<div class="empty">沒有符合的項目</div>';
-  autoSpace(app, document.getElementById('foot'));
-}
-function renderPubs(){
-  const pq = document.getElementById('pq');
-  const ps = document.getElementById('ps');
-  const pc = document.getElementById('pc');
-  const pb = document.getElementById('pb');
-  const q=archiveKeyword(pq.value),k=archiveSelection('pk'),y=archiveSelection('py'),o=ps.value;
-let L=PUB.filter(p=>(!k||p.k==k)&&(!y||p.y==y)&&(!q||archiveKeyword(p.t).includes(q)));
-if(o!='n')L=[...L].sort((a,b)=>(o=='d'?-1:1)*a.y.localeCompare(b.y));
-pc.textContent=`顯示 ${L.length} / ${PUB.length}`;
-const g={};L.forEach(p=>(g[p.k]=g[p.k]||[]).push(p));
-pb.innerHTML=Object.entries(g).map(([h,a])=>`<h2>${h}</h2><ol class="list" style="list-style:none">${a.map(p=>`<li><span class="yr">${p.y||''}</span><div>${e(p.t)}${PUBLICATION_LINKS[p.t]?` <a class="meta" href="${PUBLICATION_LINKS[p.t]}">查看出版紀錄</a>`:""}</div></li>`).join('')}</ol>`).join('')||'<div class="empty">沒有符合的項目</div>'}

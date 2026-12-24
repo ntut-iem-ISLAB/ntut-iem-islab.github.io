@@ -1,150 +1,50 @@
-import {mountHeroNetwork} from './hero-network.js';
+import {isPaused} from './stage.js';
 
-export function mountMotion(main, menu) {
-  const header = menu.closest('header');
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const numberFormat = new Intl.NumberFormat('zh-TW');
-  const revealTargets = [
-    '.lab-stats', '.research-directions > h2', '.section-intro', '.story-card',
-    '.collab-flow', '.news-layout > section', '.project-overview > .grp',
-    'main > h2', '.home-content > h2', '.home-content > .pf',
-    '.grid > li', '.ph > button', 'main > .rows > li',
-    '.exp > li', '.honor-year', '.timeline-year',
-    '#pb > h2', '#pb .list > li'
-  ].join(',');
-  let disposeHeroNetwork;
-  let activePage = '';
-  let indicatorFrame = 0;
-  let countFrame = 0;
-  let transition;
-  let revealObserver;
-  let countObserver;
-  const resultsObserver = new MutationObserver(() => observeReveals());
+/* 捲到才出現的進場動畫。rise 往上浮、row 從左滑入、wipe 像拉開布幕。 */
+const ENTRANCES = {
+  rise: '.section-head > *, .steps h2, .results-count h2, .latest > h2, .crew-invite > *, .life-intro > :not(h1), .lead, .join-main h2, .split > h2, .page-title > p',
+  row: '.recent li, .ruled li, .facts > div, .honors > li, .year-group li, .year-group h2, .cohort-head',
+  wipe: '.story-tabs button, .steps li, .cohort li, .crew-photo, .advisor img, .profile img, .join-card'
+};
 
-  function syncHeader() {
-    header.classList.toggle('is-scrolled', window.scrollY > 18);
-  }
+function countUp(node) {
+  const total = Number(node.textContent);
+  const start = performance.now();
+  node.style.minWidth = node.offsetWidth + 'px';
+  const tick = now => {
+    const x = Math.min((now - start) / 1400, 1);
+    node.textContent = Math.round(total * (1 - (1 - x) ** 4));
+    if (x < 1) requestAnimationFrame(tick);
+  };
+  tick(start);
+}
 
-  function positionIndicator() {
-    indicatorFrame = 0;
-    const link = menu.querySelector('[aria-current="page"]');
-    if (!link || !menu.clientWidth || window.innerWidth <= 760) {
-      menu.classList.remove('has-indicator');
-      return;
-    }
-    const navBox = menu.getBoundingClientRect();
-    const activeBox = link.getBoundingClientRect();
-    menu.style.setProperty('--indicator-x', (activeBox.left - navBox.left) + 'px');
-    menu.style.setProperty('--indicator-y', (activeBox.bottom - navBox.top - 2) + 'px');
-    menu.style.setProperty('--indicator-width', activeBox.width + 'px');
-    menu.classList.add('has-indicator');
-  }
-
-  function scheduleIndicator() {
-    if (!indicatorFrame) indicatorFrame = requestAnimationFrame(positionIndicator);
-  }
-
-  function playCounts(counters) {
-    const duration = 820;
-    let start;
-    function tick(time) {
-      start ??= time;
-      const progress = Math.min((time - start) / duration, 1);
-      const eased = 1 - (1 - progress) ** 3;
-      for (const counter of counters) {
-        counter.textContent = numberFormat.format(Math.floor(Number(counter.dataset.count) * eased));
+export function mountMotion(app) {
+  if (isPaused()) return;
+  const watcher = new IntersectionObserver(entries => {
+    let order = 0;
+    for (const {isIntersecting, target} of entries) {
+      if (!isIntersecting) continue;
+      watcher.unobserve(target);
+      if (target.dataset.count !== undefined) {
+        countUp(target);
+        continue;
       }
-      countFrame = progress < 1 ? requestAnimationFrame(tick) : 0;
+      const wait = Math.min(order++, 9) * 65;
+      target.style.transitionDelay = wait + 'ms';
+      target.classList.add('is-in');
+      setTimeout(() => {
+        target.removeAttribute('data-enter');
+        target.classList.remove('is-in');
+        target.style.transitionDelay = '';
+      }, wait + 1000);
     }
-    countFrame = requestAnimationFrame(tick);
-  }
-
-  function observeCounts() {
-    const stats = main.querySelector('.lab-stats');
-    if (!stats || reducedMotion.matches || !('IntersectionObserver' in window)) return;
-    const counters = [...stats.querySelectorAll('[data-count]')];
-    countObserver = new IntersectionObserver(([entry], observer) => {
-      if (!entry.isIntersecting) return;
-      observer.unobserve(stats);
-      playCounts(counters);
-    }, { threshold: .18 });
-    for (const counter of counters) counter.textContent = '0';
-    countObserver.observe(stats);
-  }
-
-  function revealEntries(entries, observer) {
-    let step = 0;
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      const item = entry.target;
-      observer.unobserve(item);
-      item.style.setProperty('--reveal-delay', Math.min(step++, 5) * 34 + 'ms');
-      item.classList.replace('reveal-pending', 'reveal-in');
+  }, {rootMargin: '0px 0px -7% 0px'});
+  for (const [kind, selector] of Object.entries(ENTRANCES)) {
+    for (const node of app.querySelectorAll(selector)) {
+      node.dataset.enter = kind;
+      watcher.observe(node);
     }
   }
-
-  function observeReveals() {
-    if (!revealObserver || reducedMotion.matches) return;
-    // Reveal the sections below the fold as they enter the viewport.
-    for (const item of main.querySelectorAll(revealTargets)) {
-      if (item.classList.contains('reveal-pending') || item.classList.contains('reveal-in')) continue;
-      if (item.getBoundingClientRect().top < window.innerHeight + 8) continue;
-      item.classList.add('reveal-pending');
-      revealObserver.observe(item);
-    }
-  }
-
-  function clearMotion() {
-    transition?.cancel();
-    revealObserver?.disconnect();
-    countObserver?.disconnect();
-    resultsObserver.disconnect();
-    cancelAnimationFrame(countFrame);
-    countFrame = 0;
-    for (const item of main.querySelectorAll('.reveal-pending, .reveal-in')) {
-      item.classList.remove('reveal-pending', 'reveal-in');
-      item.style.removeProperty('--reveal-delay');
-    }
-    for (const counter of main.querySelectorAll('[data-count]')) {
-      counter.textContent = numberFormat.format(Number(counter.dataset.count));
-    }
-  }
-
-
-  function refreshMotion() {
-    clearMotion();
-    const page = main.dataset.page;
-    disposeHeroNetwork?.();
-    const hero = page === 'home' ? main.querySelector('.vision-hero') : null;
-    disposeHeroNetwork = hero ? mountHeroNetwork(hero, reducedMotion) : undefined;
-    if (!reducedMotion.matches) {
-      if (activePage && activePage !== page && typeof main.animate === 'function') {
-        transition = main.animate(
-          [{ opacity: .5, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
-          { duration: 300, easing: 'cubic-bezier(.22,.61,.36,1)' }
-        );
-      }
-      if ('IntersectionObserver' in window) {
-        revealObserver = new IntersectionObserver(revealEntries, { threshold: .08, rootMargin: '0px 0px -8px 0px' });
-        observeReveals();
-        const results = main.querySelector('#pl, #pb');
-        if (results) resultsObserver.observe(results, { childList: true });
-        observeCounts();
-      }
-    }
-    activePage = page;
-    syncHeader();
-    scheduleIndicator();
-  }
-
-  // The existing router sets data-page before it synchronously renders its view.
-  new MutationObserver(refreshMotion).observe(main, { attributeFilter: ['data-page'] });
-  window.addEventListener('scroll', syncHeader, { passive: true });
-  window.addEventListener('resize', scheduleIndicator);
-  if ('ResizeObserver' in window) new ResizeObserver(scheduleIndicator).observe(menu);
-  document.fonts?.ready.then(scheduleIndicator);
-  reducedMotion.addEventListener('change', () => {
-    if (reducedMotion.matches) clearMotion();
-  });
-  refreshMotion();
+  for (const node of app.querySelectorAll('[data-count]')) watcher.observe(node);
 }

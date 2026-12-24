@@ -1,65 +1,85 @@
 import {RESEARCH_STORIES} from '../../data/research.js';
+import {phrases} from './dom.js';
+import {illustrations} from './illustrations.js';
+import {link} from './site.js';
+import {addScene, motionToggle} from './stage.js';
 
 export function researchStory() {
-  return `<section class="research-directions" id="research-story" aria-labelledby="research-directions">
-    <h2 id="research-directions" tabindex="-1">一個問題，怎麼走進實驗室？</h2>
-    <p class="section-intro">從一次選購、一次排程調整，到一次設備異常。順著三個情境，看看我們怎麼把問題變成可以試驗的做法。</p>
-    <div class="story-card">
-      <div class="story-nav" role="tablist" aria-label="研究方向">
-        ${RESEARCH_STORIES.map((scene, index) => `<button type="button" role="tab" id="story-tab-${index}" aria-controls="story-${index}" aria-selected="${index === 0}" tabindex="${index === 0 ? 0 : -1}">${scene.section}</button>`).join('')}
-      </div>
-      <div class="story-panels">
-        ${RESEARCH_STORIES.map((scene, index) => `<article class="story-chapter" role="tabpanel" id="story-${index}" aria-labelledby="story-tab-${index}" tabindex="0"${index === 0 ? '' : ' hidden'}>
-          <h3>${scene.title}</h3>
-          <div>
-            <p class="story-question">${scene.question}</p>
-            <p class="story-body">${scene.body}</p>
-            <a class="case-link" href="#coop?q=${encodeURIComponent(scene.query)}">${scene.caseLabel}</a>
-          </div>
-        </article>`).join('')}
-      </div>
+  return `<section class="stories wrap" id="research" aria-labelledby="research-title">
+    <div class="section-head">
+      <h2 id="research-title" tabindex="-1">${phrases('一個問題，怎麼走進實驗室？')}</h2>
+      <p>從一次設備異常、一次排程調整，到一次選購。順著三個情境，看看我們怎麼把問題變成可以試驗的做法。</p>
+    </div>
+    <div class="story-tabs" role="tablist" aria-label="研究方向">
+      ${RESEARCH_STORIES.map((story, i) => `<button type="button" role="tab" id="story-tab-${i}" aria-controls="story-${i}" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${story.section}</button>`).join('')}
+    </div>
+    <div class="story-panels">
+      ${RESEARCH_STORIES.map((story, i) => `<div class="story" role="tabpanel" id="story-${i}" aria-labelledby="story-tab-${i}" tabindex="0"${i ? ' hidden' : ''}>
+        <div class="story-text">
+          <h3>${phrases(story.title)}</h3>
+          <p class="story-question">${story.question}</p>
+          <p>${story.body}</p>
+          <a class="more" href="${link('projects', {q: story.query})}">${story.caseLabel}</a>
+        </div>
+        <figure class="story-figure">
+          ${illustrations[story.visual].markup}
+          ${motionToggle()}
+          <figcaption><span class="sr-only">${story.diagram}：</span>
+            <ol>${[story.left, story.right, story.output].map(([name, text]) => `<li><b>${name}</b>${text}</li>`).join('')}</ol>
+          </figcaption>
+        </figure>
+      </div>`).join('')}
     </div>
   </section>`;
 }
 
+/* 動畫走到哪一段，下方對應的說明就亮起來。 */
+function play(panel, {animate, length, steps, poster}) {
+  const draw = animate(panel.querySelector('.art'));
+  const notes = [...panel.querySelectorAll('.story-figure li')];
+  let current = -1;
+  return addScene(panel, time => {
+    const t = time % length;
+    draw(t);
+    const step = steps.findLastIndex(start => t >= start);
+    if (step === current) return;
+    current = step;
+    notes.forEach((note, i) => note.classList.toggle('is-on', i === step));
+  }, {poster});
+}
+
 export function mountResearchStory(app) {
-  const tablist = app.querySelector('.story-nav');
-  const tabs = [...tablist.querySelectorAll('[role="tab"]')];
-  const panels = [...app.querySelectorAll('.story-chapter')];
-  const listeners = new AbortController();
-  const {signal} = listeners;
+  const tabs = [...app.querySelectorAll('.story-tabs [role="tab"]')];
+  const panels = [...app.querySelectorAll('.story')];
+  const scenes = RESEARCH_STORIES.map((story, i) => (i ? null : play(panels[i], illustrations[story.visual])));
   let current = 0;
 
-  function selectTab(index) {
+  function select(index) {
     if (index === current) return;
     tabs[current].setAttribute('aria-selected', 'false');
     tabs[current].tabIndex = -1;
     panels[current].hidden = true;
+    scenes[current].remove();
     tabs[index].setAttribute('aria-selected', 'true');
     tabs[index].tabIndex = 0;
     panels[index].hidden = false;
+    scenes[index] = play(panels[index], illustrations[RESEARCH_STORIES[index].visual]);
     current = index;
   }
 
   tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => selectTab(index), {signal});
+    tab.addEventListener('click', () => select(index));
+    tab.addEventListener('keydown', event => {
+      const next = {
+        ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1
+      }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      select(next);
+      tabs[next].focus({preventScroll: true});
+    });
   });
-
-  tablist.addEventListener('keydown', event => {
-    const index = tabs.indexOf(event.target);
-    if (index === -1) return;
-    let next;
-    switch (event.key) {
-      case 'ArrowLeft': next = (index - 1 + tabs.length) % tabs.length; break;
-      case 'ArrowRight': next = (index + 1) % tabs.length; break;
-      case 'Home': next = 0; break;
-      case 'End': next = tabs.length - 1; break;
-      default: return;
-    }
-    event.preventDefault();
-    selectTab(next);
-    tabs[next].focus({preventScroll: true});
-  }, {signal});
-
-  return () => listeners.abort();
 }
