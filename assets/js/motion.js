@@ -3,7 +3,7 @@ import {isPaused} from './stage.js';
 /* 捲到才出現的進場動畫。rise 往上浮、row 從左滑入、wipe 像拉開布幕。 */
 const ENTRANCES = {
   rise: '.section-head > *, .steps h2, .results-count h2, .latest > h2, .crew-invite > *, .life-intro > :not(h1), .lead, .join-main h2, .split > h2, .page-title > p',
-  row: '.recent li, .ruled li, .facts > div, .honors > li, .year-group li, .year-group h2, .cohort-head',
+  row: '.recent li, .ruled li, .facts > div, .honors > li, .year-group li, .year-group h2, .cohort-head, .team-group h2',
   wipe: '.story-tabs button, .steps li, .cohort li, .crew-photo, .advisor img, .profile img, .join-card'
 };
 

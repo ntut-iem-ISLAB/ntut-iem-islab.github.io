@@ -17,6 +17,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: 用 AI 補上缺少的英文
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node tools/translate.mjs
       - run: node tools/build-pages.mjs
       - name: 有變動時存回網站並重新發布
         env:

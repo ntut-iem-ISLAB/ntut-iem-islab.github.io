@@ -1,4 +1,5 @@
 import {HERO_EXAMPLES} from '../../data/research.js';
+import {d, lang} from './i18n.js';
 import {link, photo} from './site.js';
 import {addScene, isPaused} from './stage.js';
 
@@ -11,7 +12,8 @@ function mountPrompt(section) {
   let shown = 0;
   let letters = -1;
   return ({index, local, length, formed}) => {
-    const example = HERO_EXAMPLES[index];
+    const source = HERO_EXAMPLES[index];
+    const example = {...source, prompt: d(source.prompt), result: d(source.result), query: d(source.query)};
     if (index !== shown) {
       tabs[shown].setAttribute('aria-pressed', 'false');
       tabs[index].setAttribute('aria-pressed', 'true');
@@ -20,7 +22,7 @@ function mountPrompt(section) {
       shown = index;
       letters = -1;
     }
-    const typed = Math.min(example.prompt.length, Math.max(0, Math.floor((local - .15) * 11)));
+    const typed = Math.min(example.prompt.length, Math.max(0, Math.floor((local - .15) * (lang === 'en' ? 28 : 11))));
     if (typed !== letters) {
       text.textContent = example.prompt.slice(0, typed);
       letters = typed;

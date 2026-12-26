@@ -26,6 +26,9 @@ export function start() {
   app.innerHTML = views[page]();
   document.getElementById('foot').innerHTML = footer();
   autoSpace(app, document.getElementById('foot'));
+  // 切換語言時保留搜尋條件
+  const other = document.querySelector('.lang');
+  if (other) other.href = other.href.split('?')[0] + location.search;
   mountFacebookTimeline();
   if (page === 'home') {
     mountResearchStory(app);

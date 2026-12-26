@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intelligent Systems Laboratory (ISLab) | Prof. Chen-Yang Cheng, Taipei Tech IEM</title>
+<meta name="description" content="The lab of Professor Chen-Yang Cheng, Department of Industrial Engineering and Management, Taipei Tech. We focus on generative AI, robot arms, digital twins and scheduling, and work with industry to build usable systems.">
+<link rel="canonical" href="https://ntut-iem-islab.github.io/en/">
+<link rel="alternate" hreflang="zh-Hant" href="https://ntut-iem-islab.github.io/">
+<link rel="alternate" hreflang="en" href="https://ntut-iem-islab.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://ntut-iem-islab.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Intelligent Systems Laboratory (ISLab)">
+<meta property="og:title" content="Intelligent Systems Laboratory (ISLab) | Prof. Chen-Yang Cheng, Taipei Tech IEM">
+<meta property="og:description" content="The lab of Professor Chen-Yang Cheng, Department of Industrial Engineering and Management, Taipei Tech. We focus on generative AI, robot arms, digital twins and scheduling, and work with industry to build usable systems.">
+<meta property="og:url" content="https://ntut-iem-islab.github.io/en/">
+<meta property="og:image" content="https://ntut-iem-islab.github.io/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Generative AI artwork of the Intelligent Systems Laboratory">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c1c35">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+// 舊網址（#coop?q=… 這類）轉到新的分頁，已經分享出去的連結仍然有效。
+(function () {
+  var pages = {prof: 'professor/', coop: 'projects/', pubs: 'publications/', team: 'team/', life: 'life/', join: 'join/'};
+  var parts = location.hash.slice(1).split('?');
+  if (pages[parts[0]]) location.replace(pages[parts[0]] + (parts[1] ? '?' + parts[1] : ''));
+  else if (parts[1] === 'section=story') location.replace('#research');
+})();
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://ntut-iem-islab.github.io/#website",
+   "url": "https://ntut-iem-islab.github.io/",
+   "name": "智慧型製造系統實驗室 ISLab",
+   "alternateName": [
+    "ISLab",
+    "智慧型製造系統實驗室"
+   ],
+   "inLanguage": "zh-Hant-TW",
+   "publisher": {
+    "@id": "https://ntut-iem-islab.github.io/#organization"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://ntut-iem-islab.github.io/en/#webpage",
+   "url": "https://ntut-iem-islab.github.io/en/",
+   "name": "智慧型製造系統實驗室 ISLab｜鄭辰仰教授，臺北科大工業工程與管理系",
+   "description": "國立臺北科技大學工業工程與管理系鄭辰仰教授（Chen-Yang Cheng）主持的實驗室，以生成式 AI 為主軸，研究維運客服、文獻閱讀、機械手臂夾取，以及數位雙生與排程，和產業合作把方法做成可用的系統。",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://ntut-iem-islab.github.io/#website"
+   },
+   "about": {
+    "@id": "https://ntut-iem-islab.github.io/#organization"
+   },
+   "breadcrumb": {
+    "@id": "https://ntut-iem-islab.github.io/en/#breadcrumb"
+   }
+  },
+  {
+   "@type": "ResearchOrganization",
+   "@id": "https://ntut-iem-islab.github.io/#organization",
+   "name": "智慧型製造系統實驗室",
+   "alternateName": [
+    "Intelligent Systems Laboratory",
+    "Intelligent Systems Lab",
+    "ISLab",
+    "NTUT IEM ISLab",
+    "智慧製造系統實驗室"
+   ],
+   "url": "https://ntut-iem-islab.github.io/",
+   "description": "國立臺北科技大學工業工程與管理系鄭辰仰教授（Chen-Yang Cheng）主持的實驗室，以生成式 AI 為主軸，研究維運客服、文獻閱讀、機械手臂夾取，以及數位雙生與排程，和產業合作把方法做成可用的系統。",
+   "logo": "https://ntut-iem-islab.github.io/img/icon-180.png",
+   "image": "https://ntut-iem-islab.github.io/img/share.jpg",
+   "email": "cycheng@ntut.edu.tw",
+   "telephone": "(02) 2771-2171 #2375",
+   "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "TW",
+    "postalCode": "106",
+    "addressLocality": "臺北市",
+    "streetAddress": "大安區忠孝東路三段1號 宏裕科技研究大樓 543室"
+   },
+   "parentOrganization": {
+    "@type": "CollegeOrUniversity",
+    "name": "國立臺北科技大學工業工程與管理系",
+    "alternateName": "Department of Industrial Engineering and Management, National Taipei University of Technology",
+    "url": "https://iem.ntut.edu.tw/index.php"
+   },
+   "founder": {
+    "@id": "https://ntut-iem-islab.github.io/#professor"
+   },
+   "knowsAbout": [
+    "生成式AI",
+    "先進規劃與排程",
+    "大數據分析與應用",
+    "產業營運模式分析",
+    "精實管理",
+    "機械手臂",
+    "數位雙生",
+    "智慧製造"
+   ],
+   "sameAs": [
+    "https://www.facebook.com/cycheng0807"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://ntut-iem-islab.github.io/#professor",
+   "name": "鄭辰仰",
+   "alternateName": "Chen-Yang Cheng",
+   "jobTitle": "教授兼管理學院產學副院長",
+   "url": "https://ntut-iem-islab.github.io/professor/",
+   "image": "https://ntut-iem-islab.github.io/img/professor.png",
+   "email": "cycheng@ntut.edu.tw",
+   "worksFor": {
+    "@type": "CollegeOrUniversity",
+    "name": "國立臺北科技大學工業工程與管理系",
+    "alternateName": "Department of Industrial Engineering and Management, National Taipei University of Technology",
+    "url": "https://iem.ntut.edu.tw/index.php"
+   },
+   "affiliation": {
+    "@id": "https://ntut-iem-islab.github.io/#organization"
+   },
+   "alumniOf": [
+    {
+     "@type": "CollegeOrUniversity",
+     "name": "美國賓州州立大學 工業工程系"
+    },
+    {
+     "@type": "CollegeOrUniversity",
+     "name": "私立東海大學 工業工程與經營資訊學系"
+    }
+   ],
+   "knowsAbout": [
+    "生成式AI",
+    "先進規劃與排程",
+    "大數據分析與應用",
+    "產業營運模式分析",
+    "精實管理"
+   ],
+   "sameAs": [
+    "https://ntut.elsevierpure.com/zh/persons/chen-yang-cheng/",
+    "https://iem.ntut.edu.tw/p/405-1081-121439,c3754.php?Lang=zh-tw"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://ntut-iem-islab.github.io/en/#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Intelligent Systems Laboratory",
+     "item": "https://ntut-iem-islab.github.io/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "首頁",
+     "item": "https://ntut-iem-islab.github.io/en/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body data-page="home">
+<a class="skip" href="#app">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="./">
+      <span><b>Intelligent Systems Laboratory</b><small lang="zh-Hant">智慧型製造系統實驗室</small></span>
+    </a>
+    <a class="lang" href="../" lang="zh-Hant" hreflang="zh-Hant">中文</a>
+    <button type="button" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="open" d="M4 6h16M4 12h16M4 18h16"/><path class="close" d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <nav id="nav" aria-label="Main menu">
+      <a href="./" aria-current="page">Home</a>
+      <a href="professor/">Professor</a>
+      <a href="projects/">Projects</a>
+      <a href="publications/">Publications</a>
+      <a href="team/">Team</a>
+      <a href="life/">Our Life</a>
+      <a href="join/">Join Us</a>
+    </nav>
+  </div>
+</header>
+<main id="app" tabindex="-1"><section class="hero" aria-labelledby="home-title">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-main wrap">
+      <div class="hero-copy">
+        <p class="hero-school">Department of Industrial Engineering and Management, National Taipei University of Technology</p>
+        <h1 id="home-title">Intelligent Systems Laboratory</h1>
+        <p class="hero-mission">Starting on the shop floor, building systems that work</p>
+        <p class="hero-summary">We apply generative AI to problems in factories and services: answering maintenance questions, digesting papers, and teaching robot arms to grasp and assemble.</p>
+        <div class="hero-stage"></div>
+        <div class="prompt">
+          <div class="prompt-head">
+            <div class="prompt-tabs" role="group" aria-label="Choose an example"><button type="button" data-example="0" aria-pressed="true">Maintenance</button><button type="button" data-example="1" aria-pressed="false">Papers</button><button type="button" data-example="2" aria-pressed="false">Grasping</button></div>
+            <button type="button" class="motion-toggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="icon-play" d="M8 5l11 7-11 7z"/></svg><span></span></button>
+          </div>
+          <p class="prompt-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg><span class="prompt-text">An EV charger is faulty. What now?</span></p>
+          <p class="prompt-result"><a href="../en/projects/?q=charger">RAG-based customer service and work-order dispatching for EV chargers</a></p>
+        </div>
+        <p class="actions"><a class="btn btn-amber" href="#research">Explore our research</a><a class="btn btn-line" href="../en/join/">How to join</a></p>
+      </div>
+    </div>
+    <nav class="topics wrap" aria-label="Projects by research area"><a href="../en/projects/?q=%E7%94%9F%E6%88%90%E5%BC%8F+AI"><b>Generative AI</b><span>Generative AI-enhanced intelligent grasping and learning from demonstration for human–robot collaborative industrial assembly</span></a><a href="../en/projects/?q=%E6%95%B8%E4%BD%8D%E9%9B%99%E7%94%9F"><b>Digital twins</b><span>Digital-twin-based intelligent recognition, grasping and assembly</span></a><a href="../en/projects/?q=%E6%8E%92%E7%A8%8B"><b>Scheduling</b><span>TFT-LCD order planning and scheduling optimization</span></a><a href="../en/projects/?q=%E5%AE%A2%E7%BE%A4%E5%88%86%E6%9E%90"><b>Customer analytics</b><span>Using machine learning to discover potential customers and sales opportunities in 3C retail</span></a></nav>
+  </section>
+
+  <section class="stories wrap" id="research" aria-labelledby="research-title">
+    <div class="section-head">
+      <h2 id="research-title" tabindex="-1"><span class="phrase">How does a problem</span> <span class="phrase">reach the lab?</span></h2>
+      <p>An equipment fault, a schedule change, a purchase: three situations that show how we turn a problem into something we can test.</p>
+    </div>
+    <div class="story-tabs" role="tablist" aria-label="Research areas">
+      <button type="button" role="tab" id="story-tab-0" aria-controls="story-0" aria-selected="true" tabindex="0">Generative AI</button><button type="button" role="tab" id="story-tab-1" aria-controls="story-1" aria-selected="false" tabindex="-1">Smart manufacturing</button><button type="button" role="tab" id="story-tab-2" aria-controls="story-2" aria-selected="false" tabindex="-1">Everyday services</button>
+    </div>
+    <div class="story-panels">
+      <div class="story" role="tabpanel" id="story-0" aria-labelledby="story-tab-0" tabindex="0">
+        <div class="story-text">
+          <h3><span class="phrase">Turn shop-floor information</span> <span class="phrase">into the next action</span></h3>
+          <p class="story-question">When equipment fails, how can maintenance staff find the fix quickly?</p>
+          <p>Generative AI with retrieval-augmented generation (RAG) first searches manuals and records, then turns the answer into suggested actions. Text, images and equipment data can appear together on screen to support on-site decisions.</p>
+          <a class="more" href="../en/projects/?q=charger">Case: EV charger service and dispatching</a>
+        </div>
+        <figure class="story-figure">
+          <svg class="art" viewBox="0 0 520 300" aria-hidden="true"><path class="floor" d="M20 258H500"/>
+    <path class="cable" d="M112 150c34 0 28 78 6 78-16 0-14-34-6-40"/>
+    <path class="navy" d="M40 74H112V258H40z"/><path class="screen" d="M51 88H101V126H51z"/>
+    <path class="bolt" d="M80 146 64 176h12l-5 24 19-33H77z"/>
+    <circle class="ping" cx="112" cy="74"/><circle class="ping" cx="112" cy="74"/>
+    <g class="badge"><circle class="amber" r="19"/><path class="mark" d="M0 -10v12M0 9v1"/></g>
+    <g class="fixed"><circle class="blue" r="19"/><path class="tick" d="M-8 0l6 6 10 -11"/></g>
+    <g class="bubble"><path class="card" d="M-34 -22H34V16H-4L-16 28V16H-34z"/><circle class="blue" cx="-14" cy="-3" r="3.5"/><circle class="blue" cx="0" cy="-3" r="3.5"/><circle class="blue" cx="14" cy="-3" r="3.5"/></g>
+    <path class="flow" pathLength="1" d="M142 130C170 130 178 118 204 118"/><path class="flow" pathLength="1" d="M330 118C352 118 360 124 386 124"/>
+    <g class="page"><path class="card" d="M-52 -68H52V68H-52z"/><path class="rule" d="M-38 -50H12M-38 -34H36M-38 34H36M-38 50H22"/><path class="hit" d="M-44 -22H44V20H-44z"/><path class="rule" d="M-38 -10H34M-38 6H18"/></g><g class="page"><path class="card" d="M-52 -68H52V68H-52z"/><path class="rule" d="M-38 -50H12M-38 -34H32M-38 -18H23M-38 -2H29M-38 14H17M-38 30H36M-38 46H5"/></g><g class="page"><path class="card" d="M-52 -68H52V68H-52z"/><path class="rule" d="M-38 -50H18M-38 -34H28M-38 -18H26M-38 -2H24M-38 14H22M-38 30H36M-38 46H10"/></g><g class="page"><path class="card" d="M-52 -68H52V68H-52z"/><path class="rule" d="M-38 -50H24M-38 -34H24M-38 -18H29M-38 -2H19M-38 14H27M-38 30H36M-38 46H15"/></g><g class="page"><path class="card" d="M-52 -68H52V68H-52z"/><path class="rule" d="M-38 -50H30M-38 -34H20M-38 -18H32M-38 -2H14M-38 14H32M-38 30H36M-38 46H20"/></g>
+    <g class="lens"><path class="lens-glow" d="M-60 -13H60V13H-60z"/><path class="beam" d="M-60 0H60"/></g>
+    <g class="ticket"><path class="card" d="M-52 -70H52V70H-52z"/><path class="navy" d="M-52 -70H52V-44H-52z"/><path class="rule light" d="M-38 -57H6"/>
+      <g class="task" transform="translate(-38 -24)"><path class="card" d="M0 -8H16V8H0z"/><g class="done"><path class="blue" d="M0 -8H16V8H0z"/><path class="tick" d="M3.5 0l3.5 4 6 -8"/></g><path class="rule" pathLength="1" d="M26 0H74"/></g><g class="task" transform="translate(-38 4)"><path class="card" d="M0 -8H16V8H0z"/><g class="done"><path class="blue" d="M0 -8H16V8H0z"/><path class="tick" d="M3.5 0l3.5 4 6 -8"/></g><path class="rule" pathLength="1" d="M26 0H62"/></g><g class="task" transform="translate(-38 32)"><path class="card" d="M0 -8H16V8H0z"/><g class="done"><path class="blue" d="M0 -8H16V8H0z"/><path class="tick" d="M3.5 0l3.5 4 6 -8"/></g><path class="rule" pathLength="1" d="M26 0H74"/></g></g>
+    <g class="clip"><path class="hit" d="M-44 -21H44V21H-44z"/><path class="rule strong" d="M-36 -8H34M-36 8H16"/></g></svg>
+          <button type="button" class="motion-toggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="icon-play" d="M8 5l11 7-11 7z"/></svg><span></span></button>
+          <figcaption><span class="sr-only">From a maintenance question to a suggested action: </span>
+            <ol><li><b>Question</b>What should I do about this fault?</li><li><b>Evidence</b>Manuals, images and equipment records</li><li><b>Use</b>Suggest a fix and dispatch a work order</li></ol>
+          </figcaption>
+        </figure>
+      </div><div class="story" role="tabpanel" id="story-1" aria-labelledby="story-tab-1" tabindex="0" hidden>
+        <div class="story-text">
+          <h3><span class="phrase">Try the change</span> <span class="phrase">on a virtual line first</span></h3>
+          <p class="story-question">How can we tell whether a new schedule or assembly method will work?</p>
+          <p>We model equipment and processes as a digital twin, then compare options with process simulation and scheduling. Testing changes virtually first shows which ones are worth taking to the factory floor.</p>
+          <a class="more" href="../en/projects/?q=Digital-twin-based">Case: digital twin and robot assembly</a>
+        </div>
+        <figure class="story-figure">
+          <svg class="art" viewBox="0 0 520 300" aria-hidden="true"><path class="floor" d="M12 262H508"/><path class="divide" d="M260 26V262"/>
+    <g transform="translate(4 0)"><g class="cell real">
+  <path class="route" pathLength="1"/>
+  <path class="stand" d="M84 262V238H132V262M190 262V238H238V262"/>
+  <path class="block" d="M149 262V164H173V262z"/>
+  <path class="crate" d="M-12 0H12V24H-12z"/>
+  <path class="foot" d="M20 262V190H72V262z"/>
+  <path class="limb"/><path class="limb-inner"/>
+  <path class="claw"/><circle class="pivot" r="12"/><circle class="pivot" r="10"/><circle class="pivot" r="7.5"/>
+</g></g><g transform="translate(262 0)"><g class="cell virtual">
+  <path class="route" pathLength="1"/>
+  <path class="stand" d="M84 262V238H132V262M190 262V238H238V262"/>
+  <path class="block" d="M149 262V164H173V262z"/>
+  <path class="crate" d="M-12 0H12V24H-12z"/>
+  <path class="foot" d="M20 262V190H72V262z"/>
+  <path class="limb"/><path class="limb-inner"/>
+  <path class="claw"/><circle class="pivot" r="12"/><circle class="pivot" r="10"/><circle class="pivot" r="7.5"/>
+</g>
+      <g class="crash"><circle r="19"/><path d="M-7 -7L7 7M7 -7L-7 7"/></g><g class="pass"><circle r="17"/><path d="M-7 0l5 6 10 -11"/></g></g>
+    <circle class="packet" r="3.5"/><circle class="packet" r="3.5"/><circle class="packet" r="3.5"/><circle class="packet" r="3.5"/><circle class="packet" r="3.5"/><circle class="packet" r="3.5"/><circle class="packet" r="3.5"/><circle class="packet" r="3.5"/><circle class="packet" r="3.5"/></svg>
+          <button type="button" class="motion-toggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="icon-play" d="M8 5l11 7-11 7z"/></svg><span></span></button>
+          <figcaption><span class="sr-only">From the factory floor to virtual validation: </span>
+            <ol><li><b>Conditions</b>Machines, work orders and constraints</li><li><b>Virtual line</b>Digital twin and process simulation</li><li><b>Compared on</b>Due dates, output or assembly feasibility</li></ol>
+          </figcaption>
+        </figure>
+      </div><div class="story" role="tabpanel" id="story-2" aria-labelledby="story-tab-2" tabindex="0" hidden>
+        <div class="story-text">
+          <h3><span class="phrase">One purchase can reveal</span> <span class="phrase">what a user needs</span></h3>
+          <p class="story-question">Why do different shoppers need different suggestions for the same product?</p>
+          <p>We look for clues in browsing and buying behaviour, identify the needs of different customer groups, and turn those clues into recommendations that can be compared.</p>
+          <a class="more" href="../en/projects/?q=3C+retail">Case: customer segments from retail data</a>
+        </div>
+        <figure class="story-figure">
+          <svg class="art" viewBox="0 0 520 300" aria-hidden="true">
+    <defs><linearGradient id="sweep"><stop offset="0" stop-color="#2563eb" stop-opacity="0"/><stop offset="1" stop-color="#2563eb" stop-opacity=".32"/></linearGradient></defs>
+    <path class="thread thread-2" pathLength="1"/><path class="thread thread-0" pathLength="1"/><path class="thread thread-1" pathLength="1"/><path class="thread thread-0" pathLength="1"/><path class="thread thread-2" pathLength="1"/><path class="thread thread-1" pathLength="1"/><path class="thread thread-0" pathLength="1"/><path class="thread thread-2" pathLength="1"/><path class="thread thread-0" pathLength="1"/><path class="thread thread-1" pathLength="1"/><path class="thread thread-2" pathLength="1"/><path class="thread thread-0" pathLength="1"/><path class="thread thread-1" pathLength="1"/><path class="thread thread-1" pathLength="1"/><path class="thread thread-2" pathLength="1"/>
+    <g class="sweep"><path fill="url(#sweep)" d="M-64 18H0V284H-64z"/><path class="beam" d="M0 18V284"/></g>
+    <g class="offer"><path class="card" d="M-34 -28H34V28H-34z"/><g transform="translate(-17 -9) scale(.72)"><circle class="blue" r="8.5"/></g><path class="rule" pathLength="1" d="M0 -9H24"/><path class="rule" pathLength="1" d="M-24 9H24"/><path class="rule" pathLength="1" d="M-24 18H6"/></g><g class="offer"><path class="card" d="M-34 -28H34V28H-34z"/><g transform="translate(-17 -9) scale(.72)"><path class="navy" d="M-8 -8H8V8H-8z"/></g><path class="rule" pathLength="1" d="M0 -9H24"/><path class="rule" pathLength="1" d="M-24 9H24"/><path class="rule" pathLength="1" d="M-24 18H6"/></g><g class="offer"><path class="card" d="M-34 -28H34V28H-34z"/><g transform="translate(-17 -9) scale(.72)"><path class="amber" d="M0 -10L10 7.500H-10z"/></g><path class="rule" pathLength="1" d="M0 -9H24"/><path class="rule" pathLength="1" d="M-24 9H24"/><path class="rule" pathLength="1" d="M-24 18H6"/></g>
+    <g class="person"><circle class="unknown" r="8.5"/><g><path class="amber" d="M0 -10L10 7.500H-10z"/></g><circle class="ping" r="9"/></g><g class="person"><circle class="unknown" r="8.5"/><g><circle class="blue" r="8.5"/></g><circle class="ping" r="9"/></g><g class="person"><circle class="unknown" r="8.5"/><g><path class="navy" d="M-8 -8H8V8H-8z"/></g><circle class="ping" r="9"/></g><g class="person"><circle class="unknown" r="8.5"/><g><circle class="blue" r="8.5"/></g><circle class="ping" r="9"/></g><g class="person"><circle class="unknown" r="8.5"/><g><path class="amber" d="M0 -10L10 7.500H-10z"/></g><circle class="ping" r="9"/></g><g class="person"><circle class="unknown" r="8.5"/><g><path class="navy" d="M-8 -8H8V8H-8z"/></g><circle class="ping" r="9"/></g><g class="person"><circle class="unknown" r="8.5"/><g><circle class="blue" r="8.5"/></g><circle class="ping" r="9"/></g><g class="person"><circle class="unknown" r="8.5"/><g><path class="amber" d="M0 -10L10 7.500H-10z"/></g><circle class="ping" r="9"/></g><g class="person"><circle class="unknown" r="8.5"/><g><circle class="blue" r="8.5"/></g><circle class="ping" r="9"/></g><g class="person"><circle class="unknown" r="8.5"/><g><path class="navy" d="M-8 -8H8V8H-8z"/></g><circle class="ping" r="9"/></g><g class="person"><circle class="unknown" r="8.5"/><g><path class="amber" d="M0 -10L10 7.500H-10z"/></g><circle class="ping" r="9"/></g><g class="person"><circle class="unknown" r="8.5"/><g><circle class="blue" r="8.5"/></g><circle class="ping" r="9"/></g><g class="person"><circle class="unknown" r="8.5"/><g><path class="navy" d="M-8 -8H8V8H-8z"/></g><circle class="ping" r="9"/></g><g class="person"><circle class="unknown" r="8.5"/><g><path class="navy" d="M-8 -8H8V8H-8z"/></g><circle class="ping" r="9"/></g><g class="person"><circle class="unknown" r="8.5"/><g><path class="amber" d="M0 -10L10 7.500H-10z"/></g><circle class="ping" r="9"/></g></svg>
+          <button type="button" class="motion-toggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="icon-play" d="M8 5l11 7-11 7z"/></svg><span></span></button>
+          <figcaption><span class="sr-only">From behaviour data to recommendations: </span>
+            <ol><li><b>Situation</b>Browsing and buying behaviour</li><li><b>Method</b>Preference modelling and segmentation</li><li><b>Use</b>Different suggestions for different needs</li></ol>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps" aria-labelledby="steps-title">
+    <div class="wrap">
+      <h2 id="steps-title"><span class="phrase">What do students do</span> <span class="phrase">on industry projects?</span></h2>
+      <ol>
+        <li><h3>Understand the site</h3><p>Map the workflow, collect data and find what needs improving.</p></li>
+        <li><h3>Build a prototype</h3><p>Create simulations, scheduling algorithms or AI tools so the idea can be tested.</p></li>
+        <li><h3>Measure the results</h3><p>Compare before and after using due dates, operating time or answer quality.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="results wrap" aria-labelledby="results-title">
+    <div class="results-count">
+      <h2 id="results-title">Our work</h2>
+      <p><a href="../en/projects/"><b data-count>35</b>NSTC and industry projects</a></p>
+      <p><a href="../en/team/"><b data-count>53</b>graduate students and alumni</a></p>
+    </div>
+    <div class="results-recent"><section aria-labelledby="recent-國科會">
+    <h3 id="recent-國科會">NSTC projects</h3>
+    <ul class="recent"><li><span class="year">2026</span><div>Generative AI-enhanced intelligent grasping and learning from demonstration for human–robot collaborative industrial assembly<p><em class="active-tag">Ongoing</em>2026/08/01 – 2029/07/31</p></div></li><li><span class="year">2026</span><div>RAG-based intelligent customer service and work-order dispatching for EV charger maintenance<p><em class="active-tag">Ongoing</em>2026/06/01 – 2027/05/31</p></div></li><li><span class="year">2024</span><div>Using machine learning to discover potential customers and sales opportunities in 3C retail<p>2024/11/01 – 2025/10/31</p></div></li><li><span class="year">2023</span><div>Digital-twin-based intelligent recognition, grasping and assembly<p>2023/08/01 – 2026/07/31</p></div></li></ul>
+    <a class="more" href="../en/projects/?group=%E5%9C%8B%E7%A7%91%E6%9C%83">See all 14 NSTC projects</a>
+  </section><section aria-labelledby="recent-產學">
+    <h3 id="recent-產學">Industry projects</h3>
+    <ul class="recent"><li><span class="year">2020</span><div>TFT-LCD order planning and scheduling optimization<p>AU Optronics Corp.</p></div></li><li><span class="year">2019</span><div>Spatial analysis of social media text messages<p>National Science and Technology Center for Disaster Reduction</p></div></li><li><span class="year">2019</span><div>Development of an intelligent security monitoring system<p>Industrial Development Bureau, MOEA, 威士弘科技</p></div></li><li><span class="year">2019</span><div>Competency certification subjects and reference guidelines for smart production engineers<p>ITRI</p></div></li></ul>
+    <a class="more" href="../en/projects/?group=%E7%94%A2%E5%AD%B8">See all 21 Industry projects</a>
+  </section></div>
+  </section>
+
+  <section class="crew" aria-labelledby="invite-title">
+    <figure class="crew-photo"><img src="../img/isl-team-hero.webp" width="960" height="720" loading="lazy" alt="Group photo of lab members on a street at night"></figure>
+    <div class="crew-invite">
+      <h2 id="invite-title"><span class="phrase">Want to solve real problems</span> <span class="phrase">with data?</span></h2>
+      <p>Email us about the situation you want to study and what you want to build. International students are welcome to get in touch.</p>
+      <p><a class="btn btn-amber" href="../en/join/">Join us</a></p>
+    </div>
+  </section>
+
+  <section class="latest wrap" aria-labelledby="latest-title">
+    <h2 id="latest-title">News</h2>
+    <div class="latest-grid">
+      <section class="facebook" aria-labelledby="facebook-news">
+    <h3 id="facebook-news">Latest on Facebook</h3>
+    <iframe id="facebook-timeline" height="540" title="Recent posts from Professor Chen-Yang Cheng’s Facebook page" loading="lazy"></iframe>
+    <p><a href="https://www.facebook.com/cycheng0807" target="_blank" rel="noopener noreferrer">Visit Professor Cheng’s Facebook page (opens in a new tab)</a></p>
+  </section>
+      <section class="advisor" aria-labelledby="advisor-title">
+        <img src="../img/professor.png" width="260" height="260" alt="Professor Chen-Yang Cheng" loading="lazy">
+        <h3 id="advisor-title">Advisor: Prof. Chen-Yang Cheng</h3>
+        <p>Ph.D. in Industrial Engineering, Penn State</p>
+        <h4>Research interests</h4>
+        <ul><li>Generative AI</li><li>Advanced planning and scheduling</li><li>Big data analytics</li><li>Business model analysis</li><li>Lean management</li></ul>
+        <a class="more" href="../en/professor/">Full profile</a>
+      </section>
+    </div>
+  </section></main>
+<footer id="foot"><div class="wrap foot">
+  <div class="foot-name"><b>Intelligent Systems Laboratory</b><span lang="zh-Hant">智慧型製造系統實驗室</span></div>
+  <address>
+    <p>No. 1, Sec. 3, Zhongxiao E. Rd., Da’an Dist., Taipei 106, Taiwan<br>Room 543, Hong-Yue Technology Research Building</p>
+    <p>Tel (02) 2771-2171 #2375<br>Email <a href="mailto:cycheng@ntut.edu.tw">cycheng@ntut.edu.tw</a></p>
+  </address>
+  <div class="foot-links">
+    <a href="https://www.ntut.edu.tw/"><img class="logo-school" src="../img/taipei-tech-logo.webp" alt="National Taipei University of Technology" width="2008" height="1350"></a>
+    <a href="https://iem.ntut.edu.tw/index.php"><img class="logo-department" src="../img/c3cbc1_4ba2ae3c6a0043028811a13bbb43e2d2_mv2.png" alt="Department of Industrial Engineering and Management" width="850" height="850"></a>
+    <a class="logo-facebook" href="https://www.facebook.com/cycheng0807" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.3-1.5 1.6-1.5h1.6V3.6c-.3 0-1.2-.1-2.3-.1-2.4 0-4 1.4-4 4.1v2.3H7.6V13h2.7v8z"/></svg></a>
+  </div>
+  <p class="foot-note">This is the lab’s official website. The old site cuc174.wixsite.com/cycheng is no longer updated; please use the contact details here.</p>
+</div></footer>
+<dialog id="lightbox" aria-label="Enlarged photo"><img alt=""><button type="button" class="btn">Close</button></dialog>
+<script type="module" src="../assets/js/app.js" blocking="render"></script>
+</body>
+</html>

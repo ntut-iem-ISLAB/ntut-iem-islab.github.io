@@ -41,6 +41,18 @@ Author A, Chen-Yang Cheng(鄭辰仰) (2026). Title of the paper. Journal Name. |
 
 照片放進 `img/`，再到 `TEAM` 加上 `['姓名', '照片檔名']`。沒有照片時，檔名留空字串 `''`，網站會顯示姓氏。年級（碩一、碩二、畢業校友）依目前學年度自動計算。
 
+## 中英雙語
+
+中文版在網站根目錄，英文版在 `/en/`，右上角可以切換。**平常只要改中文。** 推到 `main` 後，GitHub 會用 AI（Google Gemini）把還沒有英文的句子翻好，存進 `data/en.js`，再產生兩種語言的網頁。
+
+第一次要設定金鑰：到 [Google AI Studio](https://aistudio.google.com/apikey) 建立 API key，再到這個 repo 的 Settings → Secrets and variables → Actions → New repository secret，名稱填 `GEMINI_API_KEY`。金鑰只貼在那裡，不要寫進任何檔案。沒設定或翻譯失敗時，英文版會先顯示中文，網站照常發布。
+
+- 翻得不好：直接改 `data/en.js` 右邊的英文，之後不會被蓋掉。中文改過的句子會重新翻譯。
+- 成員英文姓名：照本人護照拼音，寫在 `data/people.js` 的第三欄，例如 `['王小明', 'xxx.jpg', 'WANG, HSIAO-MING']`。沒填就顯示中文，AI 不會翻人名欄位。
+- 按鈕、標題等固定文字寫在程式裡（`t('中文', 'English')`），改中文時要一起改英文。
+- 論文題目和期刊名稱照原文列出，不翻譯。
+- Actions 紀錄裡出現黃色警告，代表那次沒翻成功。在 Actions 分頁按「Run workflow」可以重跑。模型停用時，改 `tools/translate.mjs` 的 `MODEL`。
+
 ## 在電腦上預覽
 
 在 `index.html` 所在的資料夾執行下列指令，再開啟 [localhost:8000](http://localhost:8000/)。直接點開 HTML 檔不會顯示內容。
@@ -53,7 +65,7 @@ macOS 或 Linux 改用 `python3 -m http.server 8000`。
 
 ## 給搜尋引擎和 AI 的內容
 
-七個 `index.html`、`sitemap.xml` 和 `llms.txt` 都由 `tools/build-pages.mjs` 產生，不要手動修改，下次更新時會被蓋掉。
+中英文各七個 `index.html`、`sitemap.xml` 和 `llms.txt` 都由 `tools/build-pages.mjs` 產生，不要手動修改，下次更新時會被蓋掉。
 
 推到 `main` 之後，`.github/workflows/build-pages.yml` 會自動執行。可以在 GitHub 的 Actions 分頁看結果，也可以在那裡按「Run workflow」重跑一次。想先在電腦上產生的話，安裝 [Node.js](https://nodejs.org/) 22 以上的版本，再執行：
 
