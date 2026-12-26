@@ -1,20 +1,23 @@
 import {RESEARCH_STORIES} from '../../data/research.js';
 import {phrases} from './dom.js';
+import {d, t} from './i18n.js';
 import {illustrations} from './illustrations.js';
 import {link} from './site.js';
 import {addScene, motionToggle} from './stage.js';
 
 export function researchStory() {
+  const stories = RESEARCH_STORIES.map(story => Object.fromEntries(Object.entries(story).map(([key, value]) =>
+    [key, key === 'visual' ? value : Array.isArray(value) ? value.map(d) : d(value)])));
   return `<section class="stories wrap" id="research" aria-labelledby="research-title">
     <div class="section-head">
-      <h2 id="research-title" tabindex="-1">${phrases('一個問題，怎麼走進實驗室？')}</h2>
-      <p>從一次設備異常、一次排程調整，到一次選購。順著三個情境，看看我們怎麼把問題變成可以試驗的做法。</p>
+      <h2 id="research-title" tabindex="-1">${phrases(t('一個問題，怎麼走進實驗室？', 'How does a problem|reach the lab?'))}</h2>
+      <p>${t('從一次設備異常、一次排程調整，到一次選購。順著三個情境，看看我們怎麼把問題變成可以試驗的做法。', 'An equipment fault, a schedule change, a purchase: three situations that show how we turn a problem into something we can test.')}</p>
     </div>
-    <div class="story-tabs" role="tablist" aria-label="研究方向">
-      ${RESEARCH_STORIES.map((story, i) => `<button type="button" role="tab" id="story-tab-${i}" aria-controls="story-${i}" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${story.section}</button>`).join('')}
+    <div class="story-tabs" role="tablist" aria-label="${t('研究方向', 'Research areas')}">
+      ${stories.map((story, i) => `<button type="button" role="tab" id="story-tab-${i}" aria-controls="story-${i}" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${story.section}</button>`).join('')}
     </div>
     <div class="story-panels">
-      ${RESEARCH_STORIES.map((story, i) => `<div class="story" role="tabpanel" id="story-${i}" aria-labelledby="story-tab-${i}" tabindex="0"${i ? ' hidden' : ''}>
+      ${stories.map((story, i) => `<div class="story" role="tabpanel" id="story-${i}" aria-labelledby="story-tab-${i}" tabindex="0"${i ? ' hidden' : ''}>
         <div class="story-text">
           <h3>${phrases(story.title)}</h3>
           <p class="story-question">${story.question}</p>
@@ -24,7 +27,7 @@ export function researchStory() {
         <figure class="story-figure">
           ${illustrations[story.visual].markup}
           ${motionToggle()}
-          <figcaption><span class="sr-only">${story.diagram}：</span>
+          <figcaption><span class="sr-only">${story.diagram}${t('：', ': ')}</span>
             <ol>${[story.left, story.right, story.output].map(([name, text]) => `<li><b>${name}</b>${text}</li>`).join('')}</ol>
           </figcaption>
         </figure>

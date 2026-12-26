@@ -1,18 +1,20 @@
 // 把每一頁的內容直接寫進 HTML，讓不執行 JavaScript 的搜尋引擎和 AI 也讀得到。
 // 會重新產生七個 index.html、sitemap.xml 和 llms.txt，所以不要手動改這些檔案。
 // 推到 main 之後 GitHub 會自動執行；要在電腦上執行時：node tools/build-pages.mjs
-import {existsSync, readFileSync, writeFileSync} from 'node:fs';
+import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 
 // 版型模組載入時會用到這幾個瀏覽器功能，這裡給空的替身。
 globalThis.matchMedia = () => ({matches: false, addEventListener() {}});
 globalThis.document = {addEventListener() {}};
 
+
 const ROOT = new URL('../', import.meta.url);
 const SITE = 'https://ntut-iem-islab.github.io/';
 const NAME = '智慧型製造系統實驗室 ISLab';
 const load = path => import(new URL(path, ROOT));
-const [{PAGES}, {LAB}, {PR, period, isActive}, {PUB}, {EDU}, {FIELDS, footer, views}, {e, spaced}] = await Promise.all([
-  'data/pages.js', 'data/lab.js', 'data/projects.js', 'data/publications.js', 'data/people.js', 'assets/js/views.js', 'assets/js/dom.js'
+const [{PAGES}, {LAB}, {PR, period, isActive}, {PUB}, {EDU}, {FIELDS, footer, views}, {e, spaced}, {d, lang, setLang, t}] = await Promise.all([
+
+  'data/pages.js', 'data/lab.js', 'data/projects.js', 'data/publications.js', 'data/people.js', 'assets/js/views.js', 'assets/js/dom.js', 'assets/js/i18n.js'
 ].map(load));
 
 /* ---------- 頁面內容 ---------- */
@@ -29,7 +31,7 @@ function space(html) {
 }
 
 const render = (html, up) => space(html)
-  .replace(/<span class="sr-only">([^<]*)<\/span><span class="letters" aria-hidden="true">(?:<span>(?:<i [^>]*>[^<]*<\/i>)*<\/span>)*<\/span>/g, '$1')
+  .replace(/<span class="sr-only">([^<]*)<\/span><span class="letters" aria-hidden="true">(?:<span>(?:<i [^>]*>[^<]*<\/i>\s*)*<\/span>\s*)*<\/span>/g, '$1')
   .replaceAll(`"${ROOT.href}"`, `"${up || './'}"`)
   .replaceAll(ROOT.href, up);
 
@@ -78,7 +80,8 @@ const person = {
 };
 const TYPES = {professor: 'ProfilePage', projects: 'CollectionPage', publications: 'CollectionPage', join: 'ContactPage'};
 
-function structuredData({id, path, name, title, description}) {
+function structuredData({id, path: folder, name, title, description}) {
+  const path = t(folder, 'en/' + folder);
   const url = SITE + path;
   const page = {
     '@type': TYPES[id] || 'WebPage',
@@ -86,7 +89,7 @@ function structuredData({id, path, name, title, description}) {
     url,
     name: title,
     description,
-    inLanguage: 'zh-Hant-TW',
+    inLanguage: t('zh-Hant-TW', 'en'),
     isPartOf: {'@id': SITE + '#website'},
     about: {'@id': id === 'professor' ? PROFESSOR : ORGANIZATION}
   };
@@ -98,7 +101,7 @@ function structuredData({id, path, name, title, description}) {
       '@type': 'BreadcrumbList',
       '@id': url + '#breadcrumb',
       itemListElement: [
-        {'@type': 'ListItem', position: 1, name: LAB.name, item: SITE},
+        {'@type': 'ListItem', position: 1, name: t(LAB.name, LAB.nameEn), item: SITE + t('', 'en/')},
         {'@type': 'ListItem', position: 2, name, item: url}
       ]
     });
@@ -119,27 +122,35 @@ const legacy = `
 </script>`;
 
 function html(page) {
-  const {id, path, title, description} = page;
-  const up = path && '../';
-  const menu = PAGES.map(item => `      <a href="${up + item.path || './'}"${item.id === id ? ' aria-current="page"' : ''}>${item.name}<small lang="en">${item.nameEn}</small></a>`).join('\n');
+  const {id, path, nameEn} = page;
+  const title = d(page.title);
+  const description = d(page.description);
+  const own = t(path, 'en/' + path);
+  // 回到網站根目錄的相對路徑，以及回到目前語言首頁的相對路徑
+  const up = '../'.repeat(own.split('/').length - 1);
+  const home = path && '../';
+  const menu = PAGES.map(item => `      <a href="${home + item.path || './'}"${item.id === id ? ' aria-current="page"' : ''}>${t(`${item.name}<small lang="en">${item.nameEn}</small>`, item.nameEn)}</a>`).join('\n');
+  const other = up + t('en/' + path, path) || './';
+  const alternates = [['zh-Hant', path], ['en', 'en/' + path], ['x-default', path]].map(([code, to]) => `<link rel="alternate" hreflang="${code}" href="${SITE}${to}">`).join('\n');
   return `<!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="${t('zh-Hant', 'en')}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${e(title)}</title>
 <meta name="description" content="${e(description)}">
-<link rel="canonical" href="${SITE}${path}">
+<link rel="canonical" href="${SITE}${own}">
+${alternates}
 <meta property="og:type" content="website">
-<meta property="og:locale" content="zh_TW">
-<meta property="og:site_name" content="${NAME}">
+<meta property="og:locale" content="${t('zh_TW', 'en_US')}">
+<meta property="og:site_name" content="${t(NAME, 'Intelligent Systems Laboratory (ISLab)')}">
 <meta property="og:title" content="${e(title)}">
 <meta property="og:description" content="${e(description)}">
-<meta property="og:url" content="${SITE}${path}">
+<meta property="og:url" content="${SITE}${own}">
 <meta property="og:image" content="${SITE}img/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="智慧型製造系統實驗室生成式 AI 主視覺">
+<meta property="og:image:alt" content="${t('智慧型製造系統實驗室生成式 AI 主視覺', 'Generative AI artwork of the Intelligent Systems Laboratory')}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="${id === 'home' ? '#0c1c35' : '#ffffff'}">
 <link rel="icon" href="${up}img/icon.svg" type="image/svg+xml">
@@ -147,27 +158,28 @@ function html(page) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
-<link rel="stylesheet" href="${up}assets/css/site.css">${id === 'home' ? legacy : ''}
+<link rel="stylesheet" href="${up}assets/css/site.css">${id === 'home' && lang === 'zh' ? legacy : ''}
 <script type="application/ld+json">
 ${structuredData(page)}
 </script>
 </head>
 <body data-page="${id}">
-<a class="skip" href="#app">跳到主要內容</a>
+<a class="skip" href="#app">${t('跳到主要內容', 'Skip to content')}</a>
 <header class="site-header">
   <div class="wrap header-row">
-    <a class="brand" href="${up || './'}">
-      <span><b>${LAB.name}</b><small lang="en">${LAB.nameEn}</small></span>
+    <a class="brand" href="${home || './'}">
+      <span><b>${t(LAB.name, LAB.nameEn)}</b><small lang="${t('en', 'zh-Hant')}">${t(LAB.nameEn, LAB.name)}</small></span>
     </a>
-    <button type="button" id="menu" aria-expanded="false" aria-controls="nav" aria-label="選單"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="open" d="M4 6h16M4 12h16M4 18h16"/><path class="close" d="m6 6 12 12M18 6 6 18"/></svg></button>
-    <nav id="nav" aria-label="主選單">
+    <a class="lang" href="${other}" lang="${t('en', 'zh-Hant')}" hreflang="${t('en', 'zh-Hant')}">${t('EN', '中文')}</a>
+    <button type="button" id="menu" aria-expanded="false" aria-controls="nav" aria-label="${t('選單', 'Menu')}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="open" d="M4 6h16M4 12h16M4 18h16"/><path class="close" d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <nav id="nav" aria-label="${t('主選單', 'Main menu')}">
 ${menu}
     </nav>
   </div>
 </header>
 <main id="app" tabindex="-1">${render(views[id](), up)}</main>
 <footer id="foot">${render(footer(), up)}</footer>
-<dialog id="lightbox" aria-label="放大檢視"><img alt=""><button type="button" class="btn">關閉</button></dialog>
+<dialog id="lightbox" aria-label="${t('放大檢視', 'Enlarged photo')}"><img alt=""><button type="button" class="btn">${t('關閉', 'Close')}</button></dialog>
 <script type="module" src="${up}assets/js/app.js" blocking="render"></script>
 </body>
 </html>
@@ -198,6 +210,9 @@ ${LAB.oldSite ? `舊網站 ${LAB.oldSite} 已停止更新，上面的電話、�
 ## 進行中的計畫
 ${newest.filter(p => isActive(p)).map(line).join('\n')}
 
+## English version
+${SITE}en/
+
 ## 網站導覽
 ${PAGES.map(({path, name, description}) => `- [${name}](${SITE}${path}): ${description}`).join('\n')}
 
@@ -219,11 +234,15 @@ function save(path, content) {
 
 const today = new Date().toLocaleDateString('sv-SE', {timeZone: 'Asia/Taipei'});
 const dates = Object.fromEntries([...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)</g)].map(([, url, date]) => [url, date]));
-const entries = PAGES.map(page => {
-  const url = SITE + page.path;
-  const changed = save(page.path + 'index.html', html(page));
+const entries = ['zh', 'en'].flatMap(code => PAGES.map(page => {
+  setLang(code);
+  const path = t(page.path, 'en/' + page.path);
+  const url = SITE + path;
+  if (path) mkdirSync(file(path), {recursive: true});
+  const changed = save(path + 'index.html', html(page));
   return `  <url><loc>${url}</loc><lastmod>${changed || !dates[url] ? today : dates[url]}</lastmod></url>`;
-});
+}));
+setLang('zh');
 save('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${entries.join('\n')}

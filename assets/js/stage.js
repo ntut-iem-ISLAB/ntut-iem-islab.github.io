@@ -1,3 +1,5 @@
+import {t} from './i18n.js';
+
 // 動畫的總開關：只有看得到的場景才會更新，按「暫停動畫」或系統設定減少動態時會停住。
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const KEY = 'islab-motion';
@@ -60,7 +62,7 @@ function syncButtons() {
   document.documentElement.classList.toggle('motion-off', paused);
   for (const button of document.querySelectorAll('.motion-toggle')) {
     button.classList.toggle('is-paused', paused);
-    button.lastElementChild.textContent = paused ? '播放動畫' : '暫停動畫';
+    button.lastElementChild.textContent = paused ? t('播放動畫', 'Play animation') : t('暫停動畫', 'Pause animation');
   }
 }
 

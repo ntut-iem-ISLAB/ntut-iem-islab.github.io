@@ -414,26 +414,33 @@ main:not(:has(.hero))::after { content: ""; display: block; height: var(--space)
 .zoom { position: relative; display: block; width: 100%; padding: 0; border: 0; background: var(--mist); overflow: hidden; cursor: zoom-in; }
 .zoom img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
 .zoom:hover img { transform: scale(1.035); }
-.cohort { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 20px 32px; padding-block: 32px; border-top: 1px solid var(--line); }
-.cohort.is-current { border-top: 4px solid var(--navy); padding-block: 36px 52px; }
-.cohort h2 { color: var(--navy); font-size: clamp(2.4rem, 5vw, 4.25rem); font-weight: 700; font-stretch: 112%; line-height: 1; letter-spacing: -.02em; }
-.cohort:not(.is-current) h2 { font-size: clamp(1.9rem, 3vw, 2.6rem); }
-.cohort h2 span { margin-left: .2em; font-size: .36em; font-weight: 700; letter-spacing: 0; }
-.cohort-head p { margin-top: 10px; color: var(--muted); font-size: .9375rem; line-height: 1.7; }
-.cohort ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px 16px; }
-.cohort.is-current ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.team-jump { display: flex; flex-wrap: wrap; gap: 10px; padding-bottom: 28px; }
+.team-jump a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 18px; border: 1px solid var(--navy); border-radius: 2px; color: var(--navy); font-weight: 700; text-decoration: none; }
+.team-jump a.is-current { background: var(--navy); color: var(--white); }
+.team-jump span { font-weight: 400; }
+.team-group { padding-block: 40px 24px; scroll-margin-top: 80px; }
+.team-group.is-current { border-top: 6px solid var(--amber); background: var(--white); }
+.team-group.is-alumni { border-top: 6px solid var(--navy); background: var(--mist); }
+.team-group h2 { display: flex; align-items: baseline; gap: 14px; margin-bottom: 8px; color: var(--navy); font-size: clamp(1.7rem, 3.4vw, 2.6rem); }
+.team-group h2 span { color: var(--muted); font-size: 1rem; font-weight: 400; }
+.cohort { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 10fr); gap: 16px 28px; padding-block: 28px; }
+.cohort + .cohort { border-top: 1px solid var(--line); }
+.cohort h3 { color: var(--navy); font-size: clamp(1.9rem, 3vw, 2.6rem); font-weight: 700; font-stretch: 112%; line-height: 1; }
+.cohort h3 span { margin-left: .2em; font-size: .4em; }
+.cohort-head p { margin-top: 10px; color: var(--muted); font-size: .9375rem; line-height: 1.6; }
+.cohort-head .cohort-status { display: inline-block; padding: 2px 10px; border-radius: 2px; background: var(--amber); color: var(--ink); font-size: .8125rem; font-weight: 700; }
+.cohort ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px 16px; align-content: start; }
 .cohort .zoom, .no-photo { aspect-ratio: 4 / 5; }
-.cohort li b { display: block; margin-top: 8px; color: var(--ink); font-weight: 700; }
+.cohort li b { display: block; margin-top: 8px; color: var(--ink); font-weight: 700; overflow-wrap: anywhere; }
 .no-photo { display: grid; place-items: center; background: var(--mist); color: var(--navy); font-size: 3rem; font-weight: 900; }
+.team-group.is-alumni .no-photo { background: var(--white); }
 @media (max-width: 860px) {
   .cohort { grid-template-columns: minmax(0, 1fr); }
-  .cohort-head { display: flex; align-items: end; gap: 18px; }
-  .cohort-head p { margin: 0; word-break: keep-all; }
-  .cohort h2 { flex: none; }
+  .cohort-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+  .cohort-head p { margin: 0; }
 }
-@media (max-width: 620px) {
-  .cohort ul, .cohort.is-current ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cohort:not(.is-current) ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 10px; }
+@media (max-width: 640px) {
+  .cohort ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
 }
 
 /* ---------- 實驗室生活 ---------- */
@@ -515,4 +522,22 @@ html:not(.motion-off) .year-bar i { animation: settle .5s var(--ease) calc(var(-
 @media print {
   .site-header, .filters, .facebook, .actions, .hero-canvas, .motion-toggle { display: none; }
   [data-enter] { opacity: 1; transform: none; clip-path: none; }
+}
+
+/* 語言切換與英文版 */
+.lang { margin-left: auto; min-width: 44px; min-height: 40px; display: grid; place-items: center; padding: 0 10px; border: 1px solid currentColor; border-radius: 4px; color: var(--ink); font-size: .875rem; font-weight: 700; text-decoration: none; }
+[data-page="home"] .site-header .lang { color: var(--white); }
+@media (min-width: 961px) { .lang { order: 3; margin-left: 0; min-height: 36px; } }
+@media (max-width: 960px) { .header-row { gap: 12px; } }
+html[lang="en"] .letters i { white-space: normal; }
+html[lang="en"] .hero h1 { font-size: clamp(2.3rem, min(3.9vw, 7vh), 4rem); }
+html[lang="en"] #nav { gap: clamp(12px, 1.5vw, 24px); }
+html[lang="en"] .phrase { text-wrap: balance; }
+@media (max-width: 860px) { html[lang="en"] .hero h1 { font-size: clamp(1.65rem, 8vw, 3.4rem); } }
+@media (max-width: 480px) { html[lang="en"] .brand { font-size: .875rem; } html[lang="en"] .brand small { font-size: .75rem; } }
+.lang, html[lang="en"] #nav a { white-space: nowrap; }
+@media (min-width: 961px) and (max-width: 1150px) {
+  html[lang="en"] #nav { gap: 10px; }
+  html[lang="en"] #nav a { font-size: .8125rem; }
+  html[lang="en"] .brand { font-size: .875rem; }
 }

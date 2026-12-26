@@ -1,12 +1,13 @@
 import {LAB} from '../../data/lab.js';
+import {t} from './i18n.js';
 
 let resizeWatcher;
 
 export function facebookTimeline(heading = 'h3', height = 540) {
   return `<section class="facebook" aria-labelledby="facebook-news">
-    <${heading} id="facebook-news">Facebook 近期動態</${heading}>
-    <iframe id="facebook-timeline" height="${height}" title="鄭辰仰教授 Facebook 粉絲專頁近期貼文" loading="lazy"></iframe>
-    <p><a href="${LAB.facebook}" target="_blank" rel="noopener noreferrer">前往鄭辰仰教授的 Facebook 專頁（另開新視窗）</a></p>
+    <${heading} id="facebook-news">${t('Facebook 近期動態', 'Latest on Facebook')}</${heading}>
+    <iframe id="facebook-timeline" height="${height}" title="${t('鄭辰仰教授 Facebook 粉絲專頁近期貼文', 'Recent posts from Professor Chen-Yang Cheng’s Facebook page')}" loading="lazy"></iframe>
+    <p><a href="${LAB.facebook}" target="_blank" rel="noopener noreferrer">${t('前往鄭辰仰教授的 Facebook 專頁（另開新視窗）', 'Visit Professor Cheng’s Facebook page (opens in a new tab)')}</a></p>
   </section>`;
 }
 
@@ -26,7 +27,8 @@ export function mountFacebookTimeline() {
       small_header: 'true',
       adapt_container_width: 'true',
       hide_cover: 'false',
-      show_facepile: 'false'
+      show_facepile: 'false',
+      locale: t('zh_TW', 'en_US')
     });
   });
   resizeWatcher.observe(frame);
